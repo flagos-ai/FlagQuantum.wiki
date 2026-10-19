@@ -13,7 +13,7 @@ This Wiki helps you get started, understand the core concepts, and choose a work
 New to FlagQuantum? Follow this learning path:
 
 1. **Install FlagQuantum.** Follow [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility) for platform-specific steps, version requirements, and verification.
-2. **Run and train your first circuits.** Follow the [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start) for complete Bell-state and training scripts with expected outputs.
+2. **Run and train your first circuits.** Begin with [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), then follow [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits) for loss construction, PyTorch optimization, and final evaluation.
 3. **Build and simulate circuits.** Follow [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits) for common gates, local simulation, and result reading. Browse the [examples directory](https://github.com/flagos-ai/FlagQuantum/tree/main/examples) for more workflows.
 4. **Choose an execution method.** Consult the [capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md) for supported methods, hardware, and limitations.
 5. **Build on the fundamentals.** Read [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts) to understand circuits, parameters, observables, results, and automatic differentiation.
@@ -25,7 +25,7 @@ New to FlagQuantum? Follow this learning path:
 | Goal | Starting point |
 | --- | --- |
 | Build and evaluate quantum circuits | [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits) |
-| Optimize parameterized quantum circuits | [Quick Start: train a parameterized circuit](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start#4-train-a-parameterized-circuit) |
+| Optimize parameterized quantum circuits | [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits) |
 | Combine quantum circuits with classical models | Hybrid training examples and repository documentation |
 | Compare statevector, MPS, and tensor-network simulation | Capability catalog: simulation and training |
 | Explore accelerator and distributed execution | README hardware guidance and capability catalog |
@@ -45,7 +45,7 @@ The repository's main branch may describe features newer than your installed rel
 
 ## Wiki Directory
 
-See the [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) for the planned documentation structure and page scope. [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), and [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits) are available; additional tutorial pages will be added progressively. The repository links above provide the current technical material.
+See the [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) for the planned documentation structure and page scope. [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), and [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits) are available; additional tutorial pages will be added progressively. The repository links above provide the current technical material.
 
 ## Reference and Reproducibility
 

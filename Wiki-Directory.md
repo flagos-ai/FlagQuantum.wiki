@@ -2,7 +2,7 @@
 
 This page defines the documentation structure for the FlagQuantum Wiki.
 
-**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
+**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
 
 ## Start Here
 
@@ -27,7 +27,7 @@ Current resources: [Repository documentation](https://github.com/flagos-ai/FlagQ
 | Page | Scope |
 | --- | --- |
 | [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits) — Published | Construct circuits and inspect execution outputs. |
-| Training Parameterized Circuits — Planned | Define an objective and optimize circuit parameters with PyTorch. |
+| [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits) — Published | Define an objective and optimize circuit parameters with PyTorch. |
 | Hybrid Classical-Quantum Models — Planned | Combine classical layers and quantum circuits. |
 
 Current resource: [Runnable examples](https://github.com/flagos-ai/FlagQuantum/tree/main/examples).
@@ -70,7 +70,7 @@ Current resources: [Issues](https://github.com/flagos-ai/FlagQuantum/issues), [C
 1. Quick Start — published
 2. Installation and Compatibility — published
 3. Fundamentals: Core Concepts; Qubit Ordering and Result Conventions — both published
-4. Building and Simulating Circuits — published; Training Parameterized Circuits — planned
+4. Building and Simulating Circuits; Training Parameterized Circuits — both published
 5. Troubleshooting and FAQ
 6. Remaining tutorials, execution guides, and advanced topics
 
