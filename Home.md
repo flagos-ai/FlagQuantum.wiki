@@ -1,0 +1,63 @@
+# Welcome to the FlagQuantum Wiki
+
+**Build quantum circuits, simulate their behavior, and train quantum models with PyTorch.**
+
+FlagQuantum is a PyTorch-first framework for differentiable quantum computing and quantum AI. It brings circuit construction, simulation, and parameter optimization into a shared workflow, with execution paths for local computing, selected distributed workloads, and supported external providers.
+
+This Wiki helps you get started, understand the core concepts, and choose a workflow that fits your experiment.
+
+[Project Repository](https://github.com/flagos-ai/FlagQuantum) · [Documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs) · [Examples](https://github.com/flagos-ai/FlagQuantum/tree/main/examples) · [Capability Catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md)
+
+## Start Here
+
+New to FlagQuantum? Follow this learning path:
+
+1. **Install FlagQuantum.** Follow the environment-specific installation instructions in the [project README](https://github.com/flagos-ai/FlagQuantum#install-and-train-your-first-quantum-model).
+2. **Run your first circuit.** Work through the README's circuit and training example and inspect the output.
+3. **Explore runnable examples.** Browse the [examples directory](https://github.com/flagos-ai/FlagQuantum/tree/main/examples) for a workflow close to your goal.
+4. **Choose an execution method.** Consult the [capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md) for supported methods, hardware, and limitations.
+5. **Build on the fundamentals.** Use the [repository documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs) for deeper technical guidance.
+
+**Qubit ordering:** FlagQuantum uses qubit 0 as the most-significant bit. Read the [qubit ordering guide in the README](https://github.com/flagos-ai/FlagQuantum#qubit-ordering-qubit-0-is-the-most-significant-bit) before comparing results with another framework.
+
+## What Can You Do with FlagQuantum?
+
+| Goal | Starting point |
+| --- | --- |
+| Build and evaluate quantum circuits | README quick start and runnable examples |
+| Optimize parameterized quantum circuits | PyTorch training example in the README |
+| Combine quantum circuits with classical models | Hybrid training examples and repository documentation |
+| Compare statevector, MPS, and tensor-network simulation | Capability catalog: simulation and training |
+| Explore accelerator and distributed execution | README hardware guidance and capability catalog |
+| Transform circuits or exchange them with other frameworks | Capability catalog: compilation and interoperability |
+| Study noise and open-system dynamics | Capability catalog: noise and Lindblad evolution |
+| Explore quantum error correction | [QEC documentation](https://github.com/flagos-ai/FlagQuantum/blob/main/flagquantum/qec/README.md) |
+| Evaluate circuits through external providers | README provider examples and capability catalog |
+| Compare device-model predictions with measurements | Repository documentation on QPU digital twins |
+
+## Understand Support and Limitations
+
+Support depends on the execution method, hardware, workload, and installed version. A capability demonstrated in one configuration does not establish support or scalability in every configuration.
+
+The [Capability Catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md) records maturity levels, supported execution paths, and known boundaries. Consult it before selecting an advanced workflow or interpreting a result.
+
+The repository's main branch may describe features newer than your installed release. Check the [release notes](https://github.com/flagos-ai/FlagQuantum/releases) and use documentation matching your version.
+
+## Wiki Directory
+
+See the [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) for the planned documentation structure and page scope. This Wiki is being established; dedicated tutorial pages will be added progressively. The repository links above provide the current technical material.
+
+## Reference and Reproducibility
+
+- [Runnable Examples](https://github.com/flagos-ai/FlagQuantum/tree/main/examples)
+- [Repository Documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs)
+- [Architecture](https://github.com/flagos-ai/FlagQuantum/blob/main/ARCHITECTURE.md)
+- [Capability Catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md)
+
+When reporting an experiment, record the package version or commit, dependencies, hardware, circuit, execution method, precision, random seeds, and relevant runtime settings. Distinguish simulator results from hardware measurements.
+
+## Get Help and Contribute
+
+If installation or execution fails, [open an issue](https://github.com/flagos-ai/FlagQuantum/issues) with your FlagQuantum and PyTorch versions, operating system, hardware, a minimal reproducing example, and the complete error message. Remove credentials and other sensitive information before posting.
+
+To contribute code, examples, or documentation, read the [Contribution Guide](https://github.com/flagos-ai/FlagQuantum/blob/main/CONTRIBUTING.md).
