@@ -18,7 +18,7 @@ New to FlagQuantum? Follow this learning path:
 4. **Choose an execution method.** Consult the [capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md) for supported methods, hardware, and limitations.
 5. **Build on the fundamentals.** Read [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts) to understand circuits, parameters, observables, results, and automatic differentiation.
 
-**Qubit ordering:** FlagQuantum uses qubit 0 as the most-significant bit. Read the [qubit ordering guide in the README](https://github.com/flagos-ai/FlagQuantum#qubit-ordering-qubit-0-is-the-most-significant-bit) before comparing results with another framework.
+**Qubit ordering:** FlagQuantum uses qubit 0 as the most-significant bit. Read [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions) before comparing results with another framework.
 
 ## What Can You Do with FlagQuantum?
 
@@ -45,7 +45,7 @@ The repository's main branch may describe features newer than your installed rel
 
 ## Wiki Directory
 
-See the [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) for the planned documentation structure and page scope. [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), and [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts) are available; additional tutorial pages will be added progressively. The repository links above provide the current technical material.
+See the [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) for the planned documentation structure and page scope. [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), and [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions) are available; additional tutorial pages will be added progressively. The repository links above provide the current technical material.
 
 ## Reference and Reproducibility
 
