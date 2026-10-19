@@ -15,6 +15,7 @@
 
 - [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits)
 - [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits)
+- [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models)
 - [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts)
 - [Fundamentals](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#fundamentals)
 - [Tutorials](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#tutorials)

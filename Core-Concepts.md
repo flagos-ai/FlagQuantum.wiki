@@ -225,6 +225,7 @@ These examples demonstrate local, noiseless, differentiable CPU simulation. They
 
 ## Continue Learning
 
+- [Hybrid Classical-Quantum Models](Hybrid-Classical-Quantum-Models): combine classical layers and quantum circuits in a jointly trained predictor.
 - [Training Parameterized Circuits](Training-Parameterized-Circuits): loss construction, PyTorch training loops, and learned-circuit evaluation.
 - [Building and Simulating Circuits](Building-and-Simulating-Circuits): common gates and local simulation workflows.
 - [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions): basis indices, selected qubits, samples, and counts.

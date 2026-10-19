@@ -306,6 +306,7 @@ For other simulation representations, accelerator execution, or noise, consult t
 
 ## Continue Learning and References
 
+- [Hybrid Classical-Quantum Models](Hybrid-Classical-Quantum-Models): combine classical layers and quantum circuits in a jointly trained predictor.
 - [Training Parameterized Circuits](Training-Parameterized-Circuits): loss construction, PyTorch training loops, and learned-circuit evaluation.
 - [Core Concepts](Core-Concepts): parameters, observables, and automatic differentiation.
 - [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions): statevector indices, batch dimensions, and bitstrings.

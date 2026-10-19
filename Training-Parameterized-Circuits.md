@@ -303,6 +303,7 @@ These examples establish local CPU differentiability only. Sample counts, remote
 
 ## Continue Learning and References
 
+- [Hybrid Classical-Quantum Models](Hybrid-Classical-Quantum-Models): combine classical layers and quantum circuits in a jointly trained predictor.
 - [Building and Simulating Circuits](Building-and-Simulating-Circuits): circuit construction, gates, and result reading.
 - [Core Concepts](Core-Concepts): observables, result containers, and autograd.
 - [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions): probability indices and measurement bitstrings.
