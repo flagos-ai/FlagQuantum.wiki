@@ -13,6 +13,7 @@
 
 ### Documentation Topics
 
+- [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits)
 - [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts)
 - [Fundamentals](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#fundamentals)
 - [Tutorials](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#tutorials)
@@ -20,7 +21,7 @@
 - [Advanced Topics](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#advanced-topics)
 - [Support and Contribution](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#support-and-contribution)
 
-Quick Start, Installation and Compatibility, Core Concepts, and Qubit Ordering and Result Conventions are available; additional topic guides are planned. Directory sections link to current repository resources.
+Published guides appear above. The [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) lists remaining planned guides and current repository resources.
 
 ### Project Resources
 

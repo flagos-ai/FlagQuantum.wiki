@@ -225,6 +225,7 @@ These examples demonstrate local, noiseless, differentiable CPU simulation. They
 
 ## Continue Learning
 
+- [Building and Simulating Circuits](Building-and-Simulating-Circuits): common gates and local simulation workflows.
 - [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions): basis indices, selected qubits, samples, and counts.
 - [Quick Start](Quick-Start): train a circuit for multiple optimization steps.
 - [Installation and Compatibility](Installation-and-Compatibility): supported package versions and platform setup.
