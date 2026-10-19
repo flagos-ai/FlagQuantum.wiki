@@ -2,14 +2,14 @@
 
 This page defines the documentation structure for the FlagQuantum Wiki.
 
-**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki) and this directory. Dedicated guides listed below are **planned**, not yet published as Wiki pages. Use the existing repository resources while they are developed.
+**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
 
 ## Start Here
 
-| Planned page | Scope |
+| Page | Scope |
 | --- | --- |
-| Quick Start | Install FlagQuantum, run a first circuit, and interpret the expected output. |
-| Installation and Compatibility | Python, PyTorch, operating systems, package versions, and accelerator environment requirements. |
+| [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start) — Published | Install FlagQuantum, run Bell-state and training examples, and interpret the expected outputs. |
+| Installation and Compatibility — Planned | Python, PyTorch, operating systems, package versions, and accelerator environment requirements. |
 
 Current resource: [README installation and training guide](https://github.com/flagos-ai/FlagQuantum#install-and-train-your-first-quantum-model).
 
@@ -67,7 +67,7 @@ Current resources: [Issues](https://github.com/flagos-ai/FlagQuantum/issues), [C
 
 ## Recommended Writing Order
 
-1. Quick Start
+1. Quick Start — published
 2. Installation and Compatibility
 3. Core Concepts and Qubit Ordering
 4. Training Parameterized Circuits
