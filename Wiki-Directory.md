@@ -1,0 +1,90 @@
+# Wiki Directory
+
+This page defines the documentation structure for the FlagQuantum Wiki.
+
+**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki) and this directory. Dedicated guides listed below are **planned**, not yet published as Wiki pages. Use the existing repository resources while they are developed.
+
+## Start Here
+
+| Planned page | Scope |
+| --- | --- |
+| Quick Start | Install FlagQuantum, run a first circuit, and interpret the expected output. |
+| Installation and Compatibility | Python, PyTorch, operating systems, package versions, and accelerator environment requirements. |
+
+Current resource: [README installation and training guide](https://github.com/flagos-ai/FlagQuantum#install-and-train-your-first-quantum-model).
+
+## Fundamentals
+
+| Planned page | Scope |
+| --- | --- |
+| Core Concepts | Circuits, parameters, observables, results, and differentiation. |
+| Qubit Ordering and Result Conventions | Statevector indices, measurement bitstrings, and framework boundary conversions. |
+
+Current resources: [Repository documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs) and [README qubit ordering](https://github.com/flagos-ai/FlagQuantum#qubit-ordering-qubit-0-is-the-most-significant-bit).
+
+## Tutorials
+
+| Planned page | Scope |
+| --- | --- |
+| Building and Simulating Circuits | Construct circuits and inspect execution outputs. |
+| Training Parameterized Circuits | Define an objective and optimize circuit parameters with PyTorch. |
+| Hybrid Classical-Quantum Models | Combine classical layers and quantum circuits. |
+
+Current resource: [Runnable examples](https://github.com/flagos-ai/FlagQuantum/tree/main/examples).
+
+## Execution
+
+| Planned page | Scope |
+| --- | --- |
+| Choosing a Simulation Method | Statevector, MPS, and tensor-network methods, resource needs, and limitations. |
+| Accelerator Setup | Supported accelerator paths and environment-specific setup. |
+| Distributed Simulation and Training | Supported distributed workflows, launch requirements, and validation boundaries. |
+
+Current resources: [Capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md) and [repository documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs).
+
+## Advanced Topics
+
+| Planned page | Scope |
+| --- | --- |
+| Circuit Compilation and Interoperability | Circuit transformations, target constraints, and supported framework adapters. |
+| Noise and Open-System Simulation | Supported noise models, noisy execution methods, and Lindblad evolution. |
+| Quantum Error Correction Experiments | Supported local memory experiments, syndrome extraction, decoding, and correction. |
+| Cloud and Quantum Hardware Execution | Provider configuration, execution workflows, credentials, and provider-specific limits. |
+| QPU Digital Twins | Calibration-conditioned predictions, measurement comparison, and evidence scope. |
+
+Current resources: [Capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md), [QEC documentation](https://github.com/flagos-ai/FlagQuantum/blob/main/flagquantum/qec/README.md), and [repository documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs).
+
+## Support and Contribution
+
+| Planned page | Scope |
+| --- | --- |
+| Troubleshooting and FAQ | Common installation and runtime problems, diagnostic steps, and fixes. |
+| Reproducibility and Benchmarks | Reproduce experiments and interpret correctness, capacity, and performance evidence. |
+| Development and Contribution Guide | Development setup, project structure, extension guidance, and contribution workflow. |
+| Documentation Guide | Page templates, version labels, source links, and documentation maintenance. |
+
+Current resources: [Issues](https://github.com/flagos-ai/FlagQuantum/issues), [Contribution guide](https://github.com/flagos-ai/FlagQuantum/blob/main/CONTRIBUTING.md), and [Architecture](https://github.com/flagos-ai/FlagQuantum/blob/main/ARCHITECTURE.md).
+
+## Recommended Writing Order
+
+1. Quick Start
+2. Installation and Compatibility
+3. Core Concepts and Qubit Ordering
+4. Training Parameterized Circuits
+5. Troubleshooting and FAQ
+6. Remaining tutorials, execution guides, and advanced topics
+
+## Page Template
+
+Each practical guide should state:
+
+- **Goal:** What the reader will accomplish.
+- **Applicable version:** Package release or repository commit.
+- **Requirements:** Dependencies, hardware, and provider access, if applicable.
+- **Steps:** Complete instructions and runnable code.
+- **Expected result:** Output and how to interpret it.
+- **Limitations:** Supported scope and known restrictions.
+- **Troubleshooting:** Common failures and recovery steps.
+- **Sources:** Links to maintained repository documentation and executable examples.
+
+Keep version-sensitive API reference and executable examples in the repository. Link to those sources from the Wiki to reduce duplicated maintenance. Mark experimental capabilities explicitly and link to their entry in the capability catalog.
