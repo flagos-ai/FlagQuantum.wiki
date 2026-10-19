@@ -5,6 +5,7 @@
 
 ### Get Started
 
+- [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility)
 - [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start)
 - [Install and Run](https://github.com/flagos-ai/FlagQuantum#install-and-train-your-first-quantum-model)
 - [Qubit Ordering](https://github.com/flagos-ai/FlagQuantum#qubit-ordering-qubit-0-is-the-most-significant-bit)
@@ -18,7 +19,7 @@
 - [Advanced Topics](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#advanced-topics)
 - [Support and Contribution](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#support-and-contribution)
 
-Quick Start is available; additional topic guides are planned. Directory sections link to current repository resources.
+Quick Start and Installation and Compatibility are available; additional topic guides are planned. Directory sections link to current repository resources.
 
 ### Project Resources
 
