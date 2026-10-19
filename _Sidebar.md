@@ -13,13 +13,14 @@
 
 ### Documentation Topics
 
+- [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts)
 - [Fundamentals](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#fundamentals)
 - [Tutorials](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#tutorials)
 - [Execution](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#execution)
 - [Advanced Topics](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#advanced-topics)
 - [Support and Contribution](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#support-and-contribution)
 
-Quick Start and Installation and Compatibility are available; additional topic guides are planned. Directory sections link to current repository resources.
+Quick Start, Installation and Compatibility, and Core Concepts are available; additional topic guides are planned. Directory sections link to current repository resources.
 
 ### Project Resources
 

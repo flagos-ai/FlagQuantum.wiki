@@ -16,7 +16,7 @@ New to FlagQuantum? Follow this learning path:
 2. **Run and train your first circuits.** Follow the [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start) for complete Bell-state and training scripts with expected outputs.
 3. **Explore runnable examples.** Browse the [examples directory](https://github.com/flagos-ai/FlagQuantum/tree/main/examples) for a workflow close to your goal.
 4. **Choose an execution method.** Consult the [capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md) for supported methods, hardware, and limitations.
-5. **Build on the fundamentals.** Use the [repository documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs) for deeper technical guidance.
+5. **Build on the fundamentals.** Read [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts) to understand circuits, parameters, observables, results, and automatic differentiation.
 
 **Qubit ordering:** FlagQuantum uses qubit 0 as the most-significant bit. Read the [qubit ordering guide in the README](https://github.com/flagos-ai/FlagQuantum#qubit-ordering-qubit-0-is-the-most-significant-bit) before comparing results with another framework.
 
@@ -45,7 +45,7 @@ The repository's main branch may describe features newer than your installed rel
 
 ## Wiki Directory
 
-See the [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) for the planned documentation structure and page scope. [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start) and [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility) are available; additional tutorial pages will be added progressively. The repository links above provide the current technical material.
+See the [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) for the planned documentation structure and page scope. [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), and [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts) are available; additional tutorial pages will be added progressively. The repository links above provide the current technical material.
 
 ## Reference and Reproducibility
 

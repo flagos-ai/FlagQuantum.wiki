@@ -2,7 +2,7 @@
 
 This page defines the documentation structure for the FlagQuantum Wiki.
 
-**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
+**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
 
 ## Start Here
 
@@ -15,10 +15,10 @@ Current resource: [README installation and training guide](https://github.com/fl
 
 ## Fundamentals
 
-| Planned page | Scope |
+| Page | Scope |
 | --- | --- |
-| Core Concepts | Circuits, parameters, observables, results, and differentiation. |
-| Qubit Ordering and Result Conventions | Statevector indices, measurement bitstrings, and framework boundary conversions. |
+| [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts) — Published | Circuits, parameters, observables, results, and differentiation. |
+| Qubit Ordering and Result Conventions — Planned | Statevector indices, measurement bitstrings, and framework boundary conversions. |
 
 Current resources: [Repository documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs) and [README qubit ordering](https://github.com/flagos-ai/FlagQuantum#qubit-ordering-qubit-0-is-the-most-significant-bit).
 
@@ -69,7 +69,7 @@ Current resources: [Issues](https://github.com/flagos-ai/FlagQuantum/issues), [C
 
 1. Quick Start — published
 2. Installation and Compatibility — published
-3. Core Concepts and Qubit Ordering
+3. Core Concepts — published; Qubit Ordering guide — planned
 4. Training Parameterized Circuits
 5. Troubleshooting and FAQ
 6. Remaining tutorials, execution guides, and advanced topics
