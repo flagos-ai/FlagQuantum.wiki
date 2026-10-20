@@ -36,6 +36,7 @@ Published guides appear above. The [Wiki Directory](https://github.com/flagos-ai
 ### Help
 
 - [Troubleshooting and FAQ](https://github.com/flagos-ai/FlagQuantum/wiki/Troubleshooting-and-FAQ)
+- [Reproducibility and Benchmarks](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducibility-and-Benchmarks)
 
 ### Project Resources
 

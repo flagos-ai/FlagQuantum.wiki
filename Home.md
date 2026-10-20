@@ -51,6 +51,8 @@ See the [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Dire
 
 ## Reference and Reproducibility
 
+Follow [Reproducibility and Benchmarks](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducibility-and-Benchmarks) for environment manifests, repeatable experiments, maintained benchmark runners, and performance interpretation.
+
 - [Runnable Examples](https://github.com/flagos-ai/FlagQuantum/tree/main/examples)
 - [Repository Documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs)
 - [Architecture](https://github.com/flagos-ai/FlagQuantum/blob/main/ARCHITECTURE.md)
