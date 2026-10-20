@@ -33,14 +33,14 @@ For each equation, record its equation number, the symbols it introduces, its in
 
 | Mathematical object | Implementation in this guide | What to verify |
 | --- | --- | --- |
-| Initial state $\lvert 00\rangle$ | Default initial state of `fq.Circuit(2)` | Basis ordering and normalization |
-| Variational parameters $\boldsymbol\theta$ | `torch.nn.Parameter`, shape `(2,)` | Units, initialization, and gradient connection |
-| Unitary $U(\boldsymbol\theta)$ | `.ry(...).ry(...).cx(...)` | Gate order, wires, angle convention |
-| Pauli products $P_k$ | `fq.Z(0)`, `fq.X(0) @ fq.X(1)` | Tensor-product convention |
-| Expectations $\langle P_k\rangle$ | Named `fq.expectation(...)` requests | Result names and batch dimension |
-| Energy $E=\sum_k h_k\langle P_k\rangle$ | Weighted sum of expectation tensors in PyTorch | Coefficients, signs, real scalar objective |
-| Gradient $\nabla_\theta E$ | `torch.autograd.grad` or `loss.backward()` | Closed-form, matrix, and parameter-shift checks |
-| Update $\theta\leftarrow\mathrm{Optimizer}(\theta,\nabla E)$ | `torch.optim.Adam([theta], ...)` | Fresh forward pass and post-update evaluation |
+| Initial state $`\lvert 00\rangle`$ | Default initial state of `fq.Circuit(2)` | Basis ordering and normalization |
+| Variational parameters $`\boldsymbol\theta`$ | `torch.nn.Parameter`, shape `(2,)` | Units, initialization, and gradient connection |
+| Unitary $`U(\boldsymbol\theta)`$ | `.ry(...).ry(...).cx(...)` | Gate order, wires, angle convention |
+| Pauli products $`P_k`$ | `fq.Z(0)`, `fq.X(0) @ fq.X(1)` | Tensor-product convention |
+| Expectations $`\langle P_k\rangle`$ | Named `fq.expectation(...)` requests | Result names and batch dimension |
+| Energy $`E=\sum_k h_k\langle P_k\rangle`$ | Weighted sum of expectation tensors in PyTorch | Coefficients, signs, real scalar objective |
+| Gradient $`\nabla_\theta E`$ | `torch.autograd.grad` or `loss.backward()` | Closed-form, matrix, and parameter-shift checks |
+| Update $`\theta\leftarrow\mathrm{Optimizer}(\theta,\nabla E)`$ | `torch.optim.Adam([theta], ...)` | Fresh forward pass and post-update evaluation |
 
 This example assembles the Hamiltonian's weighted sum in PyTorch. It does not require an additional Hamiltonian-sum API.
 
@@ -48,9 +48,9 @@ This example assembles the Hamiltonian's weighted sum in PyTorch. It does not re
 
 | Convention | Used here | Translation risk |
 | --- | --- | --- |
-| Basis | $\lvert q_0q_1\rangle$: `00`, `01`, `10`, `11`; qubit 0 is most significant | Another framework may reverse wire-to-bit mapping |
-| Tensor product | $Z_0=Z\otimes I$, $Z_1=I\otimes Z$ | Swapping factors changes observables |
-| Angles | Radians; $R_Y(\phi)=e^{-i\phi Y/2}$ | Some papers use $e^{-i\theta Y}$ |
+| Basis | $`\lvert q_0q_1\rangle`$: `00`, `01`, `10`, `11`; qubit 0 is most significant | Another framework may reverse wire-to-bit mapping |
+| Tensor product | $`Z_0=Z\otimes I`$, $`Z_1=I\otimes Z`$ | Swapping factors changes observables |
+| Angles | Radians; $`R_Y(\phi)=e^{-i\phi Y/2}`$ | Some papers use $`e^{-i\theta Y}`$ |
 | Circuit order | Appended gates execute from left to right | Matrix products act on a ket from right to left |
 | Parameter shape | `(2,)` means two circuit parameters in this example | Do not assume this is a batch of two circuits |
 | Result shapes | State `(1, 4)`, each expectation `(1,)`, stacked terms `(1, 4)`, energy `(1,)` | Preserve the leading circuit-batch dimension |
@@ -61,31 +61,31 @@ The one-element batch is reduced to a scalar with `.squeeze(0)` for checking or 
 
 ## 2. Derive and Check a Single Rotation
 
-For the computational basis and the usual Pauli $Y$,
+For the computational basis and the usual Pauli $`Y`$,
 
-$$
+```math
 R_Y(\theta)=\begin{pmatrix}
 \cos(\theta/2)&-\sin(\theta/2)\\
 \sin(\theta/2)&\cos(\theta/2)
 \end{pmatrix},\qquad
 R_Y(\theta)\lvert0\rangle=
 \cos(\theta/2)\lvert0\rangle+\sin(\theta/2)\lvert1\rangle.
-$$
+```
 
 Therefore,
 
-$$
+```math
 p(0)=\cos^2(\theta/2),\quad p(1)=\sin^2(\theta/2),\quad
 E(\theta)=\langle Z\rangle=p(0)-p(1)=\cos\theta,
 \qquad E'(\theta)=-\sin\theta.
-$$
+```
 
-If a paper instead defines $U(\theta)=e^{-i\theta Y}$, implement **`ry(0, 2 * theta)`**. The chain rule gives
+If a paper instead defines $`U(\theta)=e^{-i\theta Y}`$, implement **`ry(0, 2 * theta)`**. The chain rule gives
 
-$$
+```math
 E_{\mathrm{paper}}(\theta)=\cos(2\theta),\qquad
 \frac{d E_{\mathrm{paper}}}{d\theta}=-2\sin(2\theta).
-$$
+```
 
 Passing `theta` directly to `ry` would implement a different model. Converting `2 * theta` to a Python number would disconnect its gradient.
 
@@ -143,58 +143,58 @@ Rotation convention checks passed.
 
 Consider the dimensionless Hamiltonian
 
-$$
+```math
 H=0.7Z_0+0.2Z_1+0.4X_0X_1-0.3Z_0Z_1. \tag{1}
-$$
+```
 
 We minimize its energy over the trial state
 
-$$
+```math
 \lvert\psi(\boldsymbol\theta)\rangle=
 \mathrm{CX}_{0\rightarrow1}
 \bigl(R_Y(\theta_0)\otimes R_Y(\theta_1)\bigr)\lvert00\rangle. \tag{2}
-$$
+```
 
 Equation (2) becomes `.ry(0, theta[0]).ry(1, theta[1]).cx(0, 1)`: rotations execute first, then controlled-X. The first two gates commute because they act on different qubits; moving controlled-X ahead of them would generally change the model.
 
 ### Expand the State and Observables
 
-Let $c_j=\cos(\theta_j/2)$ and $s_j=\sin(\theta_j/2)$. Before controlled-X, the amplitudes are $(c_0c_1,c_0s_1,s_0c_1,s_0s_1)$. Controlled-X exchanges basis states `10` and `11`, giving
+Let $`c_j=\cos(\theta_j/2)`$ and $`s_j=\sin(\theta_j/2)`$. Before controlled-X, the amplitudes are $`(c_0c_1,c_0s_1,s_0c_1,s_0s_1)`$. Controlled-X exchanges basis states `10` and `11`, giving
 
-$$
+```math
 \lvert\psi\rangle=
 \begin{pmatrix}c_0c_1\\c_0s_1\\s_0s_1\\s_0c_1\end{pmatrix}. \tag{3}
-$$
+```
 
-For real amplitudes $a_{00},a_{01},a_{10},a_{11}$, diagonal Pauli products are signed probability sums, while $X_0X_1$ exchanges both bits:
+For real amplitudes $`a_{00},a_{01},a_{10},a_{11}`$, diagonal Pauli products are signed probability sums, while $`X_0X_1`$ exchanges both bits:
 
-$$
+```math
 \begin{aligned}
 \langle Z_0\rangle &= a_{00}^2+a_{01}^2-a_{10}^2-a_{11}^2=\cos\theta_0,\\
 \langle Z_1\rangle &= a_{00}^2-a_{01}^2+a_{10}^2-a_{11}^2=\cos\theta_0\cos\theta_1,\\
 \langle X_0X_1\rangle &=2(a_{00}a_{11}+a_{01}a_{10})=\sin\theta_0,\\
 \langle Z_0Z_1\rangle &=a_{00}^2-a_{01}^2-a_{10}^2+a_{11}^2=\cos\theta_1.
 \end{aligned} \tag{4}
-$$
+```
 
-For general complex amplitudes, use absolute squares for probabilities and the real part of conjugate overlap terms for $X_0X_1$. The simplified real-amplitude expressions above apply to this ansatz.
+For general complex amplitudes, use absolute squares for probabilities and the real part of conjugate overlap terms for $`X_0X_1`$. The simplified real-amplitude expressions above apply to this ansatz.
 
 Substituting (4) into (1) gives an independently checkable energy:
 
-$$
+```math
 E(\boldsymbol\theta)=0.7\cos\theta_0
 +0.2\cos\theta_0\cos\theta_1
 +0.4\sin\theta_0-0.3\cos\theta_1. \tag{5}
-$$
+```
 
 Differentiate (5) term by term:
 
-$$
+```math
 \begin{aligned}
 \partial_{\theta_0}E &=-0.7\sin\theta_0-0.2\sin\theta_0\cos\theta_1+0.4\cos\theta_0,\\
 \partial_{\theta_1}E &=-0.2\cos\theta_0\sin\theta_1+0.3\sin\theta_1.
 \end{aligned} \tag{6}
-$$
+```
 
 ### Connect Each Equation to the Implementation
 
@@ -330,40 +330,40 @@ The assertions use absolute and relative tolerances of `1e-9`, rather than testi
 
 ### Why the Parameter-Shift Check Applies Here
 
-Each parameter occurs in exactly one gate $e^{-i\theta_jY/2}$, and the objective is a linear combination of exact expectations. Thus
+Each parameter occurs in exactly one gate $`e^{-i\theta_jY/2}`$, and the objective is a linear combination of exact expectations. Thus
 
-$$
+```math
 \partial_{\theta_j}E(\boldsymbol\theta)=\frac{
-E(\boldsymbol\theta+\tfrac\pi2\mathbf e_j)
--E(\boldsymbol\theta-\tfrac\pi2\mathbf e_j)}{2}. \tag{7}
-$$
+E(\boldsymbol\theta+\tfrac{\pi}{2}\mathbf e_j)
+-E(\boldsymbol\theta-\tfrac{\pi}{2}\mathbf e_j)}{2}. \tag{7}
+```
 
 The script evaluates these shifted circuits explicitly. This check does not imply that the selected simulator's autograd internally uses parameter shift.
 
-If a paper reuses one parameter in several gates, differentiate each occurrence and sum the chain-rule contributions. Shifting the shared parameter globally by $\pi/2$ generally does **not** give (7). Rescaled angles need their scale factors too. For a nonlinear loss $L=f(E)$, apply the classical chain rule $dL/d\theta=f'(E)\,dE/d\theta$; substituting the full nonlinear loss into (7) is generally invalid. PyTorch autograd tracks these dependencies when all angle and loss operations remain differentiable tensors.
+If a paper reuses one parameter in several gates, differentiate each occurrence and sum the chain-rule contributions. Shifting the shared parameter globally by $`\pi/2`$ generally does **not** give (7). Rescaled angles need their scale factors too. For a nonlinear loss $`L=f(E)`$, apply the classical chain rule $`dL/d\theta=f'(E)\,dE/d\theta`$; substituting the full nonlinear loss into (7) is generally invalid. PyTorch autograd tracks these dependencies when all angle and loss operations remain differentiable tensors.
 
 ## 4. Optimize and Validate the Final Result
 
-For a normalized pure state and Hermitian $H$, the variational principle gives
+For a normalized pure state and Hermitian $`H`$, the variational principle gives
 
-$$
+```math
 E(\boldsymbol\theta)\geq\lambda_{\min}(H). \tag{8}
-$$
+```
 
-Here $H$ preserves even and odd computational-basis parity. In the ordered even basis (`00`, `11`) and odd basis (`01`, `10`), its two blocks are
+Here $`H`$ preserves even and odd computational-basis parity. In the ordered even basis (`00`, `11`) and odd basis (`01`, `10`), its two blocks are
 
-$$
+```math
 H_{\mathrm{even}}=\begin{pmatrix}0.6&0.4\\0.4&-1.2\end{pmatrix},\qquad
 H_{\mathrm{odd}}=\begin{pmatrix}0.8&0.4\\0.4&-0.2\end{pmatrix}.
-$$
+```
 
-The smaller eigenvalues are $-0.3-\sqrt{0.97}$ and $0.3-\sqrt{0.41}$, respectively. Therefore,
+The smaller eigenvalues are $`-0.3-\sqrt{0.97}`$ and $`0.3-\sqrt{0.41}`$, respectively. Therefore,
 
-$$
+```math
 \lambda_{\min}(H)=-0.3-\sqrt{0.97}\approx-1.284885780. \tag{9}
-$$
+```
 
-The ansatz can reach this ground state: setting $\theta_1=0$ restricts it to the even subspace, and $\theta_0=\pi+\operatorname{atan2}(0.4,0.9)$ minimizes its energy. This is a special property of this small example; a general ansatz may not contain the true ground state.
+The ansatz can reach this ground state: setting $`\theta_1=0`$ restricts it to the even subspace, and $`\theta_0=\pi+\arctan(0.4/0.9)`$ minimizes its energy. This is a special property of this small example; a general ansatz may not contain the true ground state.
 
 Save as **`train_paper_model.py`**, alongside **`paper_model.py`**:
 
@@ -465,7 +465,7 @@ For sampled measurements, compare statistical estimates with suitable uncertaint
 | Symptom | Check |
 | --- | --- |
 | Values look plausible but disagree with the paper | Angle half-factor, coefficient signs, identity offsets, units, and wire order |
-| Correct expectations but wrong probabilities | Expectation versus bit probability; for one Pauli-Z measurement, $p(0)=(1+\langle Z\rangle)/2$ |
+| Correct expectations but wrong probabilities | Expectation versus bit probability; for one Pauli-Z measurement, $`p(0)=(1+\langle Z\rangle)/2`$ |
 | Correct energy but wrong state | Degeneracy, global phase, hidden basis permutations, and incomplete observable checks |
 | Gradient is missing or unexpectedly zero | Tensor detachment, `.item()` in the forward path, parameter sharing, and stationary initialization |
 | Gradient differs by a constant factor | Rescaled angles and sum-versus-mean loss reduction |
