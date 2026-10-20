@@ -18,6 +18,7 @@
 - [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models)
 - [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts)
 - [From Papers and Equations to FlagQuantum Code](https://github.com/flagos-ai/FlagQuantum/wiki/From-Papers-and-Equations-to-FlagQuantum-Code)
+- [Reproducing Molecular Hydrogen VQE](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducing-Molecular-Hydrogen-VQE)
 - [Fundamentals](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#fundamentals)
 - [Tutorials](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#tutorials)
 - [Choosing a Simulation Method](https://github.com/flagos-ai/FlagQuantum/wiki/Choosing-a-Simulation-Method)
@@ -32,7 +33,7 @@
 - [Advanced Topics](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#advanced-topics)
 - [Support and Contribution](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#support-and-contribution)
 
-All 20 guides are linked in the navigation sections. The [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) lists published guides and current repository resources.
+All 21 guides are linked in the navigation sections. The [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) lists published guides and current repository resources.
 
 ### Help
 

@@ -2,9 +2,9 @@
 
 This page defines the documentation structure for the FlagQuantum Wiki.
 
-**Status:** All **20 guides** listed below are published. [Home](https://github.com/flagos-ai/FlagQuantum/wiki) provides the learning overview, and the sidebar links to every guide.
+**Status:** All **21 guides** listed below are published. [Home](https://github.com/flagos-ai/FlagQuantum/wiki) provides the learning overview, and the sidebar links to every guide.
 
-**Version baseline:** FlagQuantum **0.3.1**, commit [`5714b569cfc94e212b6d175eb7c87e1f36d8cf9d`](https://github.com/flagos-ai/FlagQuantum/tree/5714b569cfc94e212b6d175eb7c87e1f36d8cf9d). Each guide records its own validation scope. The [October 20, 2026 audit](https://github.com/flagos-ai/FlagQuantum/wiki/Documentation-Guide#wiki-audit-october-20-2026) records the original 19-guide audit; the new paper-to-code guide records its separate validation on its own page. Resource links to `main` below are current development references; use each guide's tagged sources for release behavior.
+**Version baseline:** FlagQuantum **0.3.1**, commit [`5714b569cfc94e212b6d175eb7c87e1f36d8cf9d`](https://github.com/flagos-ai/FlagQuantum/tree/5714b569cfc94e212b6d175eb7c87e1f36d8cf9d). Each guide records its own validation scope. The [October 20, 2026 audit](https://github.com/flagos-ai/FlagQuantum/wiki/Documentation-Guide#wiki-audit-october-20-2026) records the original 19-guide audit; later guides record their additional validation on their own pages. Resource links to `main` below are current development references; use each guide's tagged sources for release behavior.
 
 ## Start Here
 
@@ -32,6 +32,7 @@ Current resources: [Repository documentation](https://github.com/flagos-ai/FlagQ
 | [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits) — Published | Construct circuits and inspect execution outputs. |
 | [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits) — Published | Define an objective and optimize circuit parameters with PyTorch. |
 | [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models) — Published | Combine classical layers and quantum circuits. |
+| [Reproducing Molecular Hydrogen VQE](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducing-Molecular-Hydrogen-VQE) — Published | O'Malley 2016: corrected source data, UCC derivation, 54-geometry scan, independent checks, training, and shot-based energy estimation. |
 
 Current resource: [Runnable examples](https://github.com/flagos-ai/FlagQuantum/tree/main/examples).
 
@@ -75,7 +76,7 @@ Current resources: [Issues](https://github.com/flagos-ai/FlagQuantum/issues), [C
 1. [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), then [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start).
 2. [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), then [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions).
 3. Read [From Papers and Equations to FlagQuantum Code](https://github.com/flagos-ai/FlagQuantum/wiki/From-Papers-and-Equations-to-FlagQuantum-Code) for the equation-to-implementation workflow, then [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits), and [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models).
-4. Select an [execution guide](#execution) and [advanced topic](#advanced-topics) for your workload; check their requirements and limits first.
+4. Follow [Reproducing Molecular Hydrogen VQE](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducing-Molecular-Hydrogen-VQE) for a complete paper-to-code case study. Select an [execution guide](#execution) and [advanced topic](#advanced-topics) for your workload; check their requirements and limits first.
 5. Use [Troubleshooting and FAQ](https://github.com/flagos-ai/FlagQuantum/wiki/Troubleshooting-and-FAQ) when blocked, and [Reproducibility and Benchmarks](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducibility-and-Benchmarks) before reporting results.
 6. Read [Development and Contribution Guide](https://github.com/flagos-ai/FlagQuantum/wiki/Development-and-Contribution-Guide) and [Documentation Guide](https://github.com/flagos-ai/FlagQuantum/wiki/Documentation-Guide) before contributing code or documentation.
 

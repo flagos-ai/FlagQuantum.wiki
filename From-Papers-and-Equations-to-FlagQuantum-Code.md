@@ -539,6 +539,8 @@ The final energy is checked against dense exact diagonalization with an absolute
 
 Dense reference matrices require storage exponential in qubit count. Use them for small correctness cases, not as a scalable implementation strategy. For larger experiments, validate small reductions first and then follow [Choosing a Simulation Method](Choosing-a-Simulation-Method).
 
+For a complete source-based case study, follow [Reproducing Molecular Hydrogen VQE](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducing-Molecular-Hydrogen-VQE), including corrected paper data, a 54-geometry energy curve, and independently checked gradients.
+
 ## 5. Reuse This Workflow for a Real Paper
 
 First identify exactly what you intend to reproduce: a mathematical identity, an equivalent circuit, a reported experiment, or a performance result. Agreement at one level does not establish agreement at the others.
