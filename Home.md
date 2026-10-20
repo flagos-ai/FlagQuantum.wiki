@@ -10,7 +10,7 @@ This Wiki helps you get started, understand the core concepts, and choose a work
 
 ## Documentation Version
 
-The 19 practical guides in this Wiki currently target **FlagQuantum 0.3.1**, reference commit [`5714b569cfc94e212b6d175eb7c87e1f36d8cf9d`](https://github.com/flagos-ai/FlagQuantum/tree/5714b569cfc94e212b6d175eb7c87e1f36d8cf9d). Use the [release documentation](https://github.com/flagos-ai/FlagQuantum/tree/v0.3.1/docs) and [release capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/generated/CAPABILITIES.md) when following them. Repository resource links marked `main` describe current development and can differ from the release.
+The 20 practical guides in this Wiki currently target **FlagQuantum 0.3.1**, reference commit [`5714b569cfc94e212b6d175eb7c87e1f36d8cf9d`](https://github.com/flagos-ai/FlagQuantum/tree/5714b569cfc94e212b6d175eb7c87e1f36d8cf9d). Use the [release documentation](https://github.com/flagos-ai/FlagQuantum/tree/v0.3.1/docs) and [release capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/generated/CAPABILITIES.md) when following them. Repository resource links marked `main` describe current development and can differ from the release.
 
 The [October 20, 2026 Wiki audit](https://github.com/flagos-ai/FlagQuantum/wiki/Documentation-Guide#wiki-audit-october-20-2026) records link coverage, executed examples, environments, and verification limits. Individual pages retain their original recorded environments and outputs; these are historical observations, not a requirement to reproduce every decimal digit or timing.
 
@@ -27,10 +27,13 @@ New to FlagQuantum? Follow this learning path:
 
 **Qubit ordering:** FlagQuantum uses qubit 0 as the most-significant bit. Read [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions) before comparing results with another framework.
 
+For a derivation-led learning path, follow [From Papers and Equations to FlagQuantum Code](https://github.com/flagos-ai/FlagQuantum/wiki/From-Papers-and-Equations-to-FlagQuantum-Code) to map a mathematical model to circuits, gradients, and independently checked results.
+
 ## What Can You Do with FlagQuantum?
 
 | Goal | Starting point |
 | --- | --- |
+| Translate equations into validated implementations | [From Papers and Equations to FlagQuantum Code](https://github.com/flagos-ai/FlagQuantum/wiki/From-Papers-and-Equations-to-FlagQuantum-Code) |
 | Build and evaluate quantum circuits | [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits) |
 | Optimize parameterized quantum circuits | [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits) |
 | Combine quantum circuits with classical models | [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models) |
@@ -53,7 +56,7 @@ The repository's main branch may describe features newer than your installed rel
 
 ## Wiki Directory
 
-The [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) lists all **19 published guides**, grouped into installation, fundamentals, tutorials, execution, advanced topics, and support/contribution. Use its [recommended reading order](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#recommended-reading-order) to move from your first circuit to advanced workflows. The sidebar provides direct links to every guide.
+The [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) lists all **20 published guides**, grouped into installation, fundamentals, tutorials, execution, advanced topics, and support/contribution. Use its [recommended reading order](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#recommended-reading-order) to move from your first circuit to advanced workflows. The sidebar provides direct links to every guide.
 
 ## Reference and Reproducibility
 
