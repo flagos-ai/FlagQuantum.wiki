@@ -28,6 +28,10 @@
 
 Published guides appear above. The [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) lists remaining planned guides and current repository resources.
 
+### Help
+
+- [Troubleshooting and FAQ](https://github.com/flagos-ai/FlagQuantum/wiki/Troubleshooting-and-FAQ)
+
 ### Project Resources
 
 - [Documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs)

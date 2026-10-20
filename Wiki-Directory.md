@@ -2,7 +2,7 @@
 
 This page defines the documentation structure for the FlagQuantum Wiki.
 
-**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits), [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models), [Choosing a Simulation Method](https://github.com/flagos-ai/FlagQuantum/wiki/Choosing-a-Simulation-Method), [Accelerator Setup](https://github.com/flagos-ai/FlagQuantum/wiki/Accelerator-Setup), [Distributed Simulation and Training](https://github.com/flagos-ai/FlagQuantum/wiki/Distributed-Simulation-and-Training), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
+**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits), [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models), [Choosing a Simulation Method](https://github.com/flagos-ai/FlagQuantum/wiki/Choosing-a-Simulation-Method), [Accelerator Setup](https://github.com/flagos-ai/FlagQuantum/wiki/Accelerator-Setup), [Distributed Simulation and Training](https://github.com/flagos-ai/FlagQuantum/wiki/Distributed-Simulation-and-Training), [Troubleshooting and FAQ](https://github.com/flagos-ai/FlagQuantum/wiki/Troubleshooting-and-FAQ), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
 
 ## Start Here
 
@@ -56,9 +56,9 @@ Current resources: [Capability catalog](https://github.com/flagos-ai/FlagQuantum
 
 ## Support and Contribution
 
-| Planned page | Scope |
+| Page | Scope |
 | --- | --- |
-| Troubleshooting and FAQ | Common installation and runtime problems, diagnostic steps, and fixes. |
+| [Troubleshooting and FAQ](https://github.com/flagos-ai/FlagQuantum/wiki/Troubleshooting-and-FAQ) — Published | Common installation and runtime problems, diagnostic steps, and fixes. |
 | Reproducibility and Benchmarks | Reproduce experiments and interpret correctness, capacity, and performance evidence. |
 | Development and Contribution Guide | Development setup, project structure, extension guidance, and contribution workflow. |
 | Documentation Guide | Page templates, version labels, source links, and documentation maintenance. |
@@ -71,7 +71,7 @@ Current resources: [Issues](https://github.com/flagos-ai/FlagQuantum/issues), [C
 2. Installation and Compatibility — published
 3. Fundamentals: Core Concepts; Qubit Ordering and Result Conventions — both published
 4. Building and Simulating Circuits; Training Parameterized Circuits; Hybrid Classical-Quantum Models — published
-5. Troubleshooting and FAQ
+5. Troubleshooting and FAQ — published
 6. Choosing a Simulation Method; Accelerator Setup; Distributed Simulation and Training — published; advanced topics — planned
 
 ## Page Template
