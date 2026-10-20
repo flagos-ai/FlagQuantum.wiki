@@ -240,6 +240,7 @@ This records Python packages, not GPU drivers, operating-system libraries, or pr
 
 ## Next Steps and Sources
 
+- [Accelerator Setup](Accelerator-Setup): runtime detection, explicit device execution, and gradient/optimizer checks.
 - [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start): complete circuit and training examples.
 - [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory).
 - [PyPI 0.3.1 release files](https://pypi.org/project/flagquantum/0.3.1/#files): published wheel platforms.

@@ -266,6 +266,7 @@ The [0.3.1 capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v0.
 
 ## Continue Learning and References
 
+- [Accelerator Setup](Accelerator-Setup): runtime detection, explicit device execution, and gradient/optimizer checks.
 - [Building and Simulating Circuits](Building-and-Simulating-Circuits): gates and result requests.
 - [Training Parameterized Circuits](Training-Parameterized-Circuits): objectives and optimizer updates.
 - [Hybrid Classical-Quantum Models](Hybrid-Classical-Quantum-Models): differentiable classical-quantum composition.
