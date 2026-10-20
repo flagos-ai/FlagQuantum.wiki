@@ -64,4 +64,4 @@ When reporting an experiment, record the package version or commit, dependencies
 
 If installation or execution fails, start with [Troubleshooting and FAQ](https://github.com/flagos-ai/FlagQuantum/wiki/Troubleshooting-and-FAQ). If the problem persists, [open an issue](https://github.com/flagos-ai/FlagQuantum/issues) with your FlagQuantum and PyTorch versions, operating system, hardware, a minimal reproducing example, and the complete error message. Remove credentials and other sensitive information before posting.
 
-To contribute code, examples, or documentation, read the [Contribution Guide](https://github.com/flagos-ai/FlagQuantum/blob/main/CONTRIBUTING.md).
+To set up a source environment, run tests, and prepare a contribution, follow [Development and Contribution Guide](https://github.com/flagos-ai/FlagQuantum/wiki/Development-and-Contribution-Guide). For repository requirements, read the [Contribution Guide](https://github.com/flagos-ai/FlagQuantum/blob/main/CONTRIBUTING.md).
