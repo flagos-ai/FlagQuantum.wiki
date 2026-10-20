@@ -6,6 +6,8 @@ Build bounded memory experiments, inspect syndrome extraction, decode detection 
 
 Read [Core Concepts](Core-Concepts), [Building and Simulating Circuits](Building-and-Simulating-Circuits), and [Noise and Open-System Simulation](Noise-and-Open-System-Simulation) first if needed.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. What Is Available?
 
 | Capability | Interface / records | Scope |
@@ -39,9 +41,16 @@ Import from `flagquantum.qec`, as shown below. Treat these as version-scoped dom
 
 A stabilizer measurement produces a check bit: `0` corresponds to eigenvalue +1 and `1` to eigenvalue −1. The three-data-qubit bit-flip repetition profile measures
 
-$$
+```math
 S_0=Z_0Z_1,\qquad S_1=Z_1Z_2.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`S_0=Z_0Z_1`$ | `RepetitionCode(distance=3)` | The profile declares the adjacent data-qubit Z checks. |
+| $`s_0=b_0\oplus b_1,\quad s_1=b_1\oplus b_2`$ | `shot.raw_final_data_bits` | For a single X fault, parity identifies which data bit differs; qec_repetition.py exercises extraction and correction routes. |
+| $`b_{\mathrm{decoded}}=(0,0,0)`$ | `assert all(s.decoded_data_bits == (0, 0, 0) for s in result.shot_records)` | The script checks corrected readout bits for every shot and each correction route. |
+
 
 For Z-parity extraction, an ancilla starts in `|0>`, the participating data qubits control CNOTs into it, and the ancilla is measured and reset. The reference uses data qubits 0, 1, 2 and ancillas 3, 4. Reset prevents the previous check result from becoming the next round's initial ancilla state. X-type checks use the corresponding ancilla preparation and basis-change gadget declared by the code.
 
@@ -247,10 +256,16 @@ This noiseless test checks the extraction record and detector definitions. It do
 
 A DEM mechanism lists a probability, the detectors it flips, and the logical observables it flips. A decoder receives the observed defective-detector indices and predicts which logical labels need to be toggled. The comparison is
 
-$$
+```math
 \text{residual logical flips}
 =\text{sampled logical flips}\oplus\text{predicted logical flips}.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`\ell_{\mathrm{residual}}=\ell_{\mathrm{sampled}}\oplus\ell_{\mathrm{predicted}}`$ | `residual = samples.observables.bool() ^ predictions.bool()` | qec_sampling_decode.py works with logical-label arrays of shape (shots, num_observables). |
+| $`N_{\mathrm{fail}}=\sum_s\mathbf1[\exists j:\ell_{s,j}=1]`$ | `failures = int(residual.any(dim=1).sum())` | A shot fails when any residual logical label is nonzero; syndrome detector indices are decoded separately. |
+
 
 This is an offline logical correction, distinct from selecting and executing physical gates.
 

@@ -6,23 +6,37 @@ Define trainable circuit parameters, construct a scalar loss, optimize with PyTo
 
 Start with [Installation and Compatibility](Installation-and-Compatibility), [Core Concepts](Core-Concepts), and [Building and Simulating Circuits](Building-and-Simulating-Circuits) if you are new to the framework.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Define the Training Task
 
 Our circuit applies a trainable Y rotation to qubit 0 and, in the two-qubit examples, a controlled-X from qubit 0 to qubit 1. The output we train is the Pauli-Z expectation on qubit 0:
 
-$$
+```math
 z(\theta) = \langle Z_0\rangle = \cos(\theta).
-$$
+```
 
-We want this expectation to match the target $t=0.25$. Use a squared-error objective:
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`z(\theta)=\langle Z_0\rangle`$ | `value = prediction()` | train_parameter.py executes RY and reads the Z expectation. |
+| $`z(\theta)=\cos\theta`$ | `torch.cos(theta.detach())` | Independent expression used by the gradient assertion. |
 
-$$
+
+We want this expectation to match the target $`t=0.25`$. Use a squared-error objective:
+
+```math
 L(\theta) = (z(\theta)-t)^2.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`t=0.25`$ | `target = torch.tensor(0.25)` | This target is an expectation value, not a probability. |
+| $`L=(z-t)^2`$ | `loss = (value - target).square().mean()` | For the one-element circuit batch, mean returns the squared error. |
+
 
 The target is an **expectation value**, not a bit probability. A Pauli-Z expectation lies between −1 and +1. For this circuit, a target of 0.25 corresponds to probability 0.625 for qubit 0 being zero and 0.375 for it being one.
 
-One solution is $\theta=\arccos(0.25)\approx1.318116$ radians. Other equivalent angles exist because the circuit is periodic. This analytical answer lets us check a small training example; it is not a claim that optimization is necessary for this particular problem.
+One solution is $`\theta=\arccos(0.25)\approx1.318116`$ radians. Other equivalent angles exist because the circuit is periodic. This analytical answer lets us check a small training example; it is not a claim that optimization is necessary for this particular problem.
 
 ## 2. Define Trainable Parameters
 
@@ -41,9 +55,15 @@ For a fixed gate, a Python number is sufficient. For a differentiable gate, keep
 
 For this objective,
 
-$$
+```math
 \frac{dL}{d\theta}=-2(\cos(\theta)-0.25)\sin(\theta).
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`dL/d\theta=-2(\cos\theta-t)\sin\theta`$ | `loss.backward()` | Autograd populates theta.grad. |
+| $`g_{\mathrm{ref}}=-2(\cos\theta-t)\sin\theta`$ | `expected_gradient = -2 * (torch.cos(theta.detach()) - target) * torch.sin(theta.detach())` | Compare theta.grad with this analytical derivative before optimizer.step(), with atol=1e-6. |
+
 
 At an initial angle of zero, this derivative is zero even though the target has not been reached. We use a fixed nonzero initial angle of 0.6 for a reproducible example. A zero gradient can indicate a stationary initialization, not necessarily a broken autograd connection.
 

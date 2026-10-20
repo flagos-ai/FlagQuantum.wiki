@@ -4,6 +4,8 @@ Understand how a circuit becomes a numerical result, how parameters make it trai
 
 **Version:** FlagQuantum 0.3.1. The three complete examples below were verified on local CPU with Python 3.12.14, PyTorch 2.14.1, and macOS Apple Silicon. See [Installation and Compatibility](Installation-and-Compatibility) to prepare your environment and [Quick Start](Quick-Start) for a longer training example.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## The Basic Workflow
 
 A typical experiment starts by building a **circuit**, choosing **observables or output requests**, and executing it with `fq.run`. The returned **execution result** contains the requested numerical outputs. For a differentiable execution path, a scalar objective computed from those outputs can flow backward to the circuit's **parameters** through PyTorch autograd.
@@ -23,11 +25,17 @@ A typical experiment starts by building a **circuit**, choosing **observables or
 
 For example, `fq.Circuit(2).h(0).cx(0, 1)` first applies a Hadamard gate to qubit 0, then a controlled-X from qubit 0 to qubit 1. It prepares the Bell state:
 
-$$
+```math
 |\psi\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}}.
-$$
+```
 
-An **amplitude** is a complex coefficient in the state; its squared magnitude gives a computational-basis probability. A Bell state has amplitudes of $1/\sqrt{2}$ on `00` and `11`, so each has probability $1/2$.
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`\lvert\psi\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2`$ | `fq.Circuit(2).h(0).cx(0, 1)` | Prepare the Bell state in concepts_circuit.py. |
+| $`p_{00}=p_{11}=1/2`$ | `result.probabilities[0]` | The script checks [0.5, 0, 0, 0.5], in 00, 01, 10, 11 order. |
+
+
+An **amplitude** is a complex coefficient in the state; its squared magnitude gives a computational-basis probability. A Bell state has amplitudes of $`1/\sqrt{2}`$ on `00` and `11`, so each has probability $`1/2`$.
 
 FlagQuantum writes basis states as `|q0 q1 ...>`, with qubit 0 as the most-significant bit. For two qubits, the probability-vector order is `00`, `01`, `10`, `11`. This convention does not change the `(control, target)` argument order of `.cx(...)`.
 
@@ -37,9 +45,15 @@ The examples use the local PyTorch statevector path. Other execution methods hav
 
 Parameterized gates depend on numerical values. A Y rotation, written `.ry(0, theta)`, uses an angle in **radians**. On a qubit initialized to `|0>`, it produces:
 
-$$
+```math
 R_y(\theta)|0\rangle = \cos(\theta/2)|0\rangle + \sin(\theta/2)|1\rangle.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`R_y(\theta)\lvert0\rangle`$ | `fq.Circuit(1).ry(0, theta)` | The gate takes radians and includes the half-angle in its amplitudes. |
+| $`\theta=0.6`$ | `theta = torch.tensor(0.6, requires_grad=True)` | The tensor stays attached to the gradient graph in concepts_gradient.py. |
+
 
 A Python number is convenient for a fixed circuit. To differentiate with respect to the angle, use a floating-point PyTorch tensor with `requires_grad=True` and pass the tensor directly to the gate. Example 2 demonstrates this.
 
@@ -47,13 +61,20 @@ For optimization, `fq.Module` can own parameters as `torch.nn.Parameter` objects
 
 ## 3. Observables: Decide What to Measure
 
-An observable represents a measurable quantity. Its **expectation value** is the average of its measurement outcomes in the current state, written $\langle O\rangle$.
+An observable represents a measurable quantity. Its **expectation value** is the average of its measurement outcomes in the current state, written $`\langle O\rangle`$.
 
 For Pauli Z, `|0>` has eigenvalue +1 and `|1>` has eigenvalue -1. Therefore:
 
-$$
+```math
 \langle Z\rangle = P(0) - P(1).
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`\langle Z_0\rangle`$ | `fq.expectation(fq.Z(0), name="z0")` | Request Z on qubit 0 in concepts_circuit.py. |
+| $`\langle Z_0\rangle=p_{00}+p_{01}-p_{10}-p_{11}`$ | `result.expectation('z0')` | The Bell state gives zero; the script independently checks its probabilities. |
+| $`\langle Z_0Z_1\rangle=1`$ | `result.expectation('zz')` | Every supported Bell outcome has even parity; the script asserts 1. |
+
 
 `fq.Z(0)` describes Pauli Z on qubit 0. `fq.Z(0) @ fq.Z(1)` describes the product observable on two different qubits, which measures their Z correlation. `fq.expectation(...)` wraps the observable into an output request; it does not execute the circuit itself.
 
@@ -122,10 +143,16 @@ PyTorch autograd tracks supported tensor operations from the circuit parameters 
 
 For the single-qubit Y rotation above:
 
-$$
+```math
 \langle Z\rangle = \cos(\theta), \qquad
 \frac{\partial\langle Z\rangle}{\partial\theta} = -\sin(\theta).
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`E(\theta)=\cos\theta`$ | `loss = result.expectation().mean()` | Single-circuit expectation reduced to a real scalar. |
+| $`dE/d\theta=-\sin\theta`$ | `loss.backward()` | theta.grad is checked against -torch.sin(theta.detach()) with atol=1e-6. |
+
 
 ### Example 2: Differentiate an Execution Output
 

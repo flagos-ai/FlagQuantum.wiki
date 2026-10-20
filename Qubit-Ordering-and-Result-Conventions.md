@@ -4,13 +4,21 @@ Learn how qubit labels, basis states, statevector indices, probability entries, 
 
 **Version:** FlagQuantum 0.3.1. All three complete examples were verified using local CPU execution on macOS Apple Silicon, Python 3.12.14, and PyTorch 2.14.1. The measurement examples below use the **computational basis**. Read [Installation and Compatibility](Installation-and-Compatibility) for setup and [Core Concepts](Core-Concepts) for circuits and output requests.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Qubit 0 Is the Most-significant Bit
 
 FlagQuantum writes an `n`-qubit basis state in this order:
 
-$$
+```math
 |q_0\;q_1\;\ldots\;q_{n-1}\rangle.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`\lvert q_0q_1\cdots q_{n-1}\rangle`$ | `bitstring = format(index, "03b")` | ordering_indices.py renders the three-qubit basis label with leading zeros. |
+| $`X_0\lvert000\rangle=\lvert100\rangle`$ | `fq.Circuit(3).x(0)` | The occupied index is 4; the first printed bit belongs to qubit 0. |
+
 
 Qubit 0 is on the **left**, with the largest binary weight. Qubit `n-1` is on the **right**, with the smallest weight. This is the big-endian qubit convention.
 
@@ -22,9 +30,15 @@ This convention describes qubit significance in numerical representations. It do
 
 Let `bq` be the bit value on logical qubit `q`. The zero-based statevector index is:
 
-$$
+```math
 k = \sum_{q=0}^{n-1} b_q\,2^{n-1-q}.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`k=\sum_q b_q2^{n-1-q}`$ | `int(bitstring, 2)` | Parse the full-register basis label. |
+| $`k(X_q\lvert000\rangle)=2^{2-q}`$ | `assert index == 2 ** (2 - qubit)` | ordering_indices.py checks weights 4, 2, 1 for the three logical qubits. |
+
 
 For three qubits, this becomes `k = 4*b0 + 2*b1 + b2`.
 
@@ -45,9 +59,14 @@ In Python, `int(bitstring, 2)` converts a full-register bitstring to its index, 
 
 If `psi[k]` is a statevector amplitude, then the corresponding computational-basis probability is:
 
-$$
+```math
 p[k] = |\psi[k]|^2.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`p[k]=\lvert\psi[k]\rvert^2`$ | `amplitudes.abs().square()` | Compare with result.probabilities[0] using torch.allclose(..., atol=1e-6) in ordering_indices.py. |
+
 
 Amplitudes can be complex and carry phase information. Probabilities are real and nonnegative. Two states can have the same computational-basis probabilities but different phases, so a probability vector does not reconstruct a general statevector.
 
@@ -111,9 +130,15 @@ When a measurement selects a subset of qubits, the first qubit in the request is
 
 For `qubits=[a0, a1, ..., a(m-1)]`, the selected outcome index is:
 
-$$
+```math
 j = \sum_{r=0}^{m-1} b_{a_r}\,2^{m-1-r}.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`j=\sum_r b_{a_r}2^{m-1-r}`$ | `index = int(probabilities.argmax().item())` | ordering_measurements.py requests probabilities in the tuple qubits. |
+| $`j=\mathrm{int}(b_{a_0}\cdots b_{a_{m-1}},2)`$ | `assert index == int(expected_bits, 2)` | Reversing the requested order from (0, 2) to (2, 0) changes index 2 to 1. |
+
 
 The bit weights depend on positions in the requested list, not on the original qubit labels. Selecting a subset does not renumber the circuit's logical qubits.
 

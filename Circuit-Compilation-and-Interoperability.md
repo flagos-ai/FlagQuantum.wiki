@@ -6,6 +6,8 @@ Optimize a circuit, route it onto a declared topology, and exchange supported pr
 
 Start with [Building and Simulating Circuits](Building-and-Simulating-Circuits) and [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions).
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Choose the Right Operation
 
 | Operation | Entry point | Purpose and result |
@@ -55,6 +57,15 @@ Optimization removes redundant work under the passes' supported rules. For examp
 | `3` | Reserved and rejected with `CompilationError`; it is not an alias for level 2. |
 
 These level numbers select FlagQuantum's pass sequences; they do not promise identical passes or results to another framework's levels. Level 2 runs the available target-independent passes, rather than a general search for the globally shortest circuit. Level selection and pass ordering are documented in the release compiler sources.
+
+### Check Mathematical Equivalence Alongside Compilation
+
+| Mathematical requirement | Corresponding code / check | Scope |
+| --- | --- | --- |
+| $`U_{\mathrm{optimized}}\lvert00\rangle=U_{\mathrm{original}}\lvert00\rangle`$ | Compare the two statevectors with torch.allclose. | compile_optimize.py checks this chosen input, not an exhaustive unitary proof. |
+| $`R_Y(0)=I`$ | The trainable zero-angle RY gate remains in the optimized program. | A numerical identity at one parameter value need not be removable during training. |
+| $`\langle X\rangle_{R_Y(\theta)\lvert0\rangle}=\sin\theta`$ | Request fq.expectation(fq.X(0)) after optimization. | The value is zero at theta=0. |
+| $`d\langle X\rangle/d\theta=\cos\theta=1\;\;(\theta=0)`$ | Differentiate the optimized result and assert the gradient is 1. | Preserving the forward state alone would not catch an erased derivative. |
 
 Save as `compile_optimize.py`:
 

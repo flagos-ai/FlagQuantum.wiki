@@ -6,6 +6,8 @@ Record an experiment precisely, rerun it with correctness checks, preserve raw b
 
 Read [Installation and Compatibility](Installation-and-Compatibility), [Training Parameterized Circuits](Training-Parameterized-Circuits), and [Choosing a Simulation Method](Choosing-a-Simulation-Method) first as needed.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Decide What Must Be Reproduced
 
 | Goal | Evidence needed |
@@ -323,6 +325,18 @@ The runner's CPU `peak_memory_allocated_bytes=0` is an unmeasured/sentinel field
 Internal state-evolution latency and a complete application API call answer different questions. If your application calls `fq.run` and requests probabilities, benchmark that same path and output.
 
 ### Example 4: Time `fq.run` with an Explicit Scope
+
+### Match Timing Equations to the Benchmark Implementation
+
+| Quantity | Corresponding code in benchmark_public_run.py | Interpretation |
+| --- | --- | --- |
+| $`t_i=(t_{\mathrm{end}}-t_{\mathrm{start}})/C`$ | `(time.perf_counter() - started) / calls_per_sample` | One sample is mean seconds per batch call over C calls. |
+| $`t_{\mathrm{reported}}=\mathrm{median}_i(t_i)`$ | `median = statistics.median(timings)` | Median across recorded samples; warmup is excluded. |
+| $`\mathrm{CV}=\sigma_{\mathrm{population}}(t_i)/\mathrm{mean}_i(t_i)`$ | `cv = statistics.pstdev(timings) / statistics.fmean(timings)` | Population standard deviation matches the actual implementation. |
+| $`t_{\mathrm{ms}}=1000t_{\mathrm{s}}`$ | `1000 * median` | The printed milliseconds are per batch call, not per circuit. |
+| $`\sum_k p_{b,k}=1`$ | `torch.allclose(probabilities.sum(dim=1), torch.ones(2), atol=1e-5)` | Validate output semantics before interpreting timing. |
+
+The script measures CPU fq.run on an already constructed circuit. Accelerator timing requires explicit device synchronization; this CPU benchmark does not validate accelerator latency. Strong-scaling speedup $`S_P=T_1/T_P`$ and efficiency $`S_P/P`$ require additional matched measurements and are not produced by this script.
 
 Save as `benchmark_public_run.py`:
 

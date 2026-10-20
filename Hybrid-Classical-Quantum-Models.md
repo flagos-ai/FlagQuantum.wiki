@@ -6,6 +6,8 @@ Combine a classical neural network with a parameterized quantum circuit, train a
 
 Prepare your environment using [Installation and Compatibility](Installation-and-Compatibility). Read [Training Parameterized Circuits](Training-Parameterized-Circuits) for the basic PyTorch training lifecycle.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. How the Classical and Quantum Parts Fit Together
 
 This tutorial builds a small regressor with three trainable components:
@@ -34,6 +36,21 @@ An `fq.Module` builder can accept two arguments: `parameters` and `encoded_input
 The circuit applies input-dependent RY gates, a CX gate, and two trainable RY gates. We configure `observable="z"` and `observable_qubits=(0, 1)` to obtain **two separate expectation features**. Using a summed observable would produce a different feature shape.
 
 Multiplying the encoder's Tanh outputs by `torch.pi` keeps its angles bounded by π in magnitude. Rotation angles are in radians.
+
+### Equations Beside the Hybrid Forward Pass
+
+The following excerpts use `HybridRegressor` and the training scripts below. For each batch row, let $`a=\pi\tanh(W_e x+b_e)`$, $`z_j=\langle Z_j\rangle_{U(\theta,a)}`$, and $`\hat y=W_rz+b_r`$.
+
+| Formula | Corresponding code | Shape / validation |
+| --- | --- | --- |
+| $`a=\pi\tanh(W_e x+b_e)`$ | `angles = torch.pi * self.encoder(inputs)` | `(B, 1)` to `(B, 2)`; encoder includes Linear then Tanh. |
+| $`U=R_Y^{(1)}(\theta_1)R_Y^{(0)}(\theta_0)\mathrm{CX}_{0\to1}R_Y^{(1)}(a_1)R_Y^{(0)}(a_0)`$ | `quantum_circuit(parameters, encoded_inputs)` | Read matrix factors right to left; the builder appends the five gates in execution order. |
+| $`z=(\langle Z_0\rangle,\langle Z_1\rangle)`$ | `quantum_features = self.quantum(angles)` | Policy selects separate Z outputs, yielding `(B, 2)`. |
+| $`\hat y=W_rz+b_r`$ | `return self.readout(quantum_features)` | Linear readout yields `(B, 1)`. |
+| $`L=B^{-1}\sum_b(\hat y_b-x_b^2)^2`$ | `torch.nn.functional.mse_loss(predictions, targets)` | targets = inputs.square(); both have shape `(B, 1)`. |
+| $`\nabla_{W_e,b_e,\theta,W_r,b_r}L`$ | `loss.backward()` | check_hybrid_gradients.py asserts finite, nonzero aggregate gradients in every component. |
+
+Shared quantum parameters `parameters[0:2]` are reused across all batch rows, while each row has its own encoded angles. A tensor detach between the encoder and quantum layer would remove the encoder's chain-rule gradient.
 
 ## 3. Create the Shared Model File
 

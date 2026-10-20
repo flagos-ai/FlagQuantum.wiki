@@ -4,6 +4,8 @@ Configure a CPU, NVIDIA CUDA, or provisioned domestic-accelerator environment, d
 
 **Scope:** FlagQuantum 0.3.1. The CPU examples and unavailable-CUDA error path were verified on macOS Apple Silicon with Python 3.12.14 and PyTorch 2.14.1. Successful CUDA and FlagOS outputs below are **conditional examples**, not measurements from this machine. A successful local smoke test does not certify every operation, precision, or simulation method on that accelerator.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Select the Runtime Path
 
 | Target | Environment | Device used in this guide | Requirements |
@@ -183,6 +185,17 @@ Conditional successful activation includes `Torch-FL installed: True` and `flago
 ## 7. Execute a Circuit and Verify Its Gradient
 
 This script creates the parameter and circuit on the selected device, requests explicit CPU/CUDA/FlagOS execution, checks residency of the returned probabilities, loss, and gradient, and compares the numerical results with analytical references.
+
+### Formula-to-Code Checks on the Selected Device
+
+| Formula | Corresponding code in execute_device.py | Validation |
+| --- | --- | --- |
+| $`\lvert\psi\rangle=\cos(\theta/2)\lvert00\rangle+\sin(\theta/2)\lvert11\rangle`$ | `fq.Circuit(2, device=device).ry(0, theta).cx(0, 1)` | Parameters, circuit, result, and gradient must reside on the requested device. |
+| $`p=(\cos^2(\theta/2),0,0,\sin^2(\theta/2))`$ | `expected_probabilities` | Compare all four entries with the analytical tensor, with atol=1e-5. |
+| $`E=\langle Z_0\rangle=\cos\theta`$ | `loss = result.expectation().mean()` | Compare against torch.cos(reference), at theta=0.6. |
+| $`dE/d\theta=-\sin\theta`$ | `loss.backward()` | Compare theta.grad against -torch.sin(reference). |
+
+The CPU example is runnable without accelerator hardware. CUDA and FlagOS commands require their documented devices and runtime installations; an analytical match on CPU does not validate those devices.
 
 Save as **`execute_device.py`**:
 

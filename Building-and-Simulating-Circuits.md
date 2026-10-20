@@ -6,6 +6,8 @@ Build a quantum circuit, add common gates, execute a local simulation, and read 
 
 Prepare your environment using [Installation and Compatibility](Installation-and-Compatibility). For terminology, see [Core Concepts](Core-Concepts).
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Create a Circuit and Add Gates
 
 `fq.Circuit(n)` creates an `n`-qubit circuit. Qubit indices are zero-based: a three-qubit circuit has qubits 0, 1, and 2. Without an explicit input state, every qubit starts in zero.
@@ -108,9 +110,16 @@ For a Y rotation of angle `theta` applied to zero, the probability of 1 is `sin(
 
 Create a Bell state by applying H to qubit 0, followed by CX from qubit 0 to qubit 1. Its state is:
 
-$$
+```math
 |\psi\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}}.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`\lvert\psi\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2`$ | `circuit.h(0); circuit.cx(0, 1)` | simulate_bell.py executes H before controlled-X. |
+| $`\psi=(1,0,0,1)/\sqrt2`$ | `state = result.statevector()[0]` | Compare all amplitudes with expected, with atol=1e-6. |
+| $`p_k=\lvert\psi_k\rvert^2`$ | `state.abs().square()` | Compare against result.probabilities[0]. |
+
 
 ### Example 2: Bell-state Amplitudes, Probabilities, and Expectations
 
@@ -214,9 +223,16 @@ The real-amplitude display in the CZ example is sufficient for this particular c
 
 To build a three-qubit GHZ state, apply H to qubit 0 and then use qubit 0 to control X on qubits 1 and 2:
 
-$$
+```math
 |\mathrm{GHZ}\rangle = \frac{|000\rangle + |111\rangle}{\sqrt{2}}.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`\lvert\mathrm{GHZ}\rangle=(\lvert000\rangle+\lvert111\rangle)/\sqrt2`$ | `fq.Circuit(3).h(0).cx(0, 1).cx(0, 2)` | The complete simulate_ghz_shots.py circuit has support only on 000 and 111. |
+| $`p_{000}=p_{111}=1/2`$ | `result.probabilities[0]` | The script checks the marginal on qubits (0, 2): only 00 and 11 have probability 1/2, separately from random full-register samples. |
+| $`\sum_x N_x=S`$ | `sum(counts.values())` | The sampled counts sum to the requested shots; individual counts fluctuate. |
+
 
 The next script builds the gate sequence with a Python loop. It requests exact probabilities on a subset of qubits and full-register samples and counts in the same execution.
 

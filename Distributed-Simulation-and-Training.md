@@ -4,6 +4,8 @@ Understand how one quantum workload can be partitioned across processes, prepare
 
 **Version:** FlagQuantum 0.3.1. Both examples were verified with **two local CPU processes**, Gloo, Python 3.12.14, PyTorch 2.13.0, and macOS Apple Silicon. GPU and multi-node commands below are **configuration examples requiring the corresponding hardware and network**; they were not executed on this machine.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. What Is Distributed Quantum Simulation?
 
 Distributing a workload means assigning parts of its computation or state to different processes, called **ranks**, and coordinating them through communication.
@@ -154,9 +156,17 @@ It is an experimental-namespace workflow with a version-specific signature. Unli
 
 We prepare three qubits using RY angles `alpha` and `beta` on qubits 0 and 1, then CX gates from each onto qubit 2. The selected expectation has a simple analytical reference:
 
-$$
+```math
 \langle Z_2\rangle = \cos(\alpha)\cos(\beta).
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`E(\alpha,\beta)=\cos\alpha\cos\beta`$ | `loss = torch.cos(reference[0]) * torch.cos(reference[1])` | This independent reference appears in dist_train.py. |
+| $`\nabla E=(-\sin\alpha\cos\beta,-\cos\alpha\sin\beta)`$ | `loss.backward()` | The local analytical graph provides a reference for sharded gradients and updates. |
+| $`\theta_{t+1}=\theta_t-0.1\nabla E`$ | `optimizer.step()` | The reference uses SGD; the sharded helper selects optimizer="sgd", lr=0.1. |
+| $`\theta_{\mathrm{sharded}}=\theta_{\mathrm{reference}}`$ | `torch.allclose(learned, reference.detach(), atol=1e-5)` | Both parameters and all three pre-update losses are checked. Launch with two workers as documented below. |
+
 
 Each training step minimizes this expectation with SGD. Two independent leaf tensors provide two optimizer-owned parameters, assigned across the two ranks. The script compares the distributed loss history and updated parameters with an independent PyTorch calculation of the analytical function. That reference does not allocate another quantum statevector.
 

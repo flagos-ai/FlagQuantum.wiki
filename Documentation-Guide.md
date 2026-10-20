@@ -316,6 +316,64 @@ Use this in a source PR, a Wiki review note, or a documentation issue. It record
 
 Before publishing, confirm that placeholders are filled, each claimed executable example is complete, validation labels match the evidence, version-sensitive claims have sources, navigation points to real pages, and no generated/API contract changes were smuggled into a prose edit. A formatting check alone cannot establish technical correctness.
 
+## Formula and Code Correspondence
+
+For a guide that explains mathematics, place a compact equation/code comparison immediately after each derivation, before the complete runnable script. Use one row per mathematical operation. The comparison should identify symbols, parameter indices, tensor shapes, conventions, and an independent numerical check. Label excerpts as excerpts; keep complete imports, setup, and execution commands in the runnable files.
+
+| Documentation element | Required correspondence |
+| --- | --- |
+| State or unitary | Initial state, wire order, angle convention, and gate execution order |
+| Probability or observable | Requested output, result accessor, and batch/measurement dimensions |
+| Objective | Coefficients, target definition, normalization, and scalar reduction |
+| Derivative | Parameter ownership and a small analytical, matrix, or finite-difference reference |
+| Optimizer update | Actual optimizer and settings; do not label Adam as plain gradient descent |
+| Numerical evidence | Assertions, tolerances, expected output, and the tested environment |
+
+Use a fenced `math` block for display equations and GitHub's dollar/backtick form for inline equations. A code span inside the dollar delimiters protects backslashes from Markdown escaping. Keep literal vertical bars out of Markdown table cells; use LaTeX commands such as `\lvert` and `\rvert` inside protected inline math instead.
+
+Keep equation numbers as ordinary text above a math block. Do not use `\tag`, which can produce unsupported labeled MathML rows in some browsers. Prefer supported commands such as `\mathrm` or `\arctan`; verify the rendered result rather than assuming that any valid TeX command is accepted. These examples are source templates, not additional runnable Python files:
+
+````markdown
+**Equation (1).**
+
+```math
+E(\theta)=\cos\theta,\qquad \frac{dE}{d\theta}=-\sin\theta.
+```
+
+| Equation | Code excerpt from the complete script | Independent check |
+| --- | --- | --- |
+| $`E(\theta)=\cos\theta`$ | `energy = result.expectation().mean()` | Compare energy with theta.cos(). |
+| $`dE/d\theta=-\sin\theta`$ | `energy.backward()` | Compare theta.grad with -theta.detach().sin(). |
+````
+
+Validate both layers: execute code copied from the page, then open the published page in a browser. Check every math renderer for parse errors and inspect matrices, aligned derivations, inline table formulas, and line wrapping visually. The existence of a `math-renderer` HTML tag alone does not prove that its formula rendered. For noisy or sampled examples, state statistical tolerances; for unavailable hardware/provider paths, report syntax or help checks without calling them execution evidence.
+
+## Formula and Code Review: October 20, 2026
+
+This follow-up covers **15 existing guides**, in addition to the separately verified [From Papers and Equations to FlagQuantum Code](From-Papers-and-Equations-to-FlagQuantum-Code). It preserves the historical audit below and the original page environments. The release baseline remains **FlagQuantum 0.3.1**, reference commit `5714b569cfc94e212b6d175eb7c87e1f36d8cf9d`.
+
+The reviewed guides are [Core Concepts](Core-Concepts), [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](Building-and-Simulating-Circuits), [Training Parameterized Circuits](Training-Parameterized-Circuits), [Hybrid Classical-Quantum Models](Hybrid-Classical-Quantum-Models), [Choosing a Simulation Method](Choosing-a-Simulation-Method), [Accelerator Setup](Accelerator-Setup), [Distributed Simulation and Training](Distributed-Simulation-and-Training), [Circuit Compilation and Interoperability](Circuit-Compilation-and-Interoperability), [Noise and Open-System Simulation](Noise-and-Open-System-Simulation), [Quantum Error Correction Experiments](Quantum-Error-Correction-Experiments), [QPU Digital Twins](QPU-Digital-Twins), [Quick Start](Quick-Start), [Reproducibility and Benchmarks](Reproducibility-and-Benchmarks), and [Troubleshooting and FAQ](Troubleshooting-and-FAQ).
+
+| Check | Result and scope |
+| --- | --- |
+| Formula/code pairing | Displayed derivations and mathematical relationships previously written in prose now have adjacent equation/code tables. Forward values, gradients, losses, bit ordering, noise, decoding, timing, and optimizer semantics are distinguished. |
+| Local runnable code | **52 Python script/module blocks** executed successfully using files extracted from these pages, including the synthetic calibration, QEC/Stim, Qiskit conversion, hybrid training, and benchmark examples. Shared helper files were saved first. |
+| Distributed examples | **Two additional scripts** passed with two local CPU/Gloo workers. The sharded training example matched its analytical loss history and updated parameters; each rank wrote its report. This is a single-host correctness check, not a multi-host or accelerator scaling measurement. |
+| Account-dependent/context code | The live Quafu script passed syntax and `--help` checks only. Two continuation snippets passed syntax checks only. No provider calls or QPU tasks were submitted. |
+| Independent checks | Existing analytical assertions passed. Additional checks independently applied amplitude-damping Kraus operators and their completeness identity, and recomputed twin-versus-fixture total variation distance from distributions. |
+| Expected outputs | Local deterministic stdout matched the earlier recorded audit results; differences were limited to benchmark timings and their variability statistics. Assertions remained the correctness criteria. |
+| Markdown and links | Fences and Python syntax were checked; 55 Bash blocks across these guides and this maintenance page were syntax-checked without executing installation or account-dependent commands. Wiki links, anchors, pinned source paths, and navigation coverage were checked. |
+| Browser rendering | The published pages were checked for successful rendering of all formula elements and for parse errors. Matrices, aligned formulas, and equation/code tables were visually inspected. |
+
+The execution environment was **Python 3.12.14, PyTorch 2.13.0, NumPy 2.5.4, Qiskit 2.5.0, Stim 1.16.0, macOS ARM64**, with CPU execution. Save each page's complete Python blocks under their documented filenames and run the displayed `python filename.py` commands in page order. Use `python twin_quafu_live.py --help` for its account-free interface check. For the distributed examples, the exact local launch pattern is:
+
+```bash
+python -m torch.distributed.run --nnodes=1 --nproc-per-node=2 --master-addr=127.0.0.1 --master-port=29531 dist_preflight.py --device cpu
+python -m torch.distributed.run --nnodes=1 --nproc-per-node=2 --master-addr=127.0.0.1 --master-port=29532 dist_train.py --device cpu --report-dir distributed-reports-formula-audit
+```
+
+The two files must be copied from [Distributed Simulation and Training](Distributed-Simulation-and-Training) into the same working folder first. CUDA/FlagOS hardware execution, Windows commands, multi-host execution, installation in a fresh environment, live calibration retrieval, and provider/hardware submission were not executed. Nothing in this review upgrades the capability scope or maturity of those paths.
+
 ## Wiki Audit: October 20, 2026
 
 This review covered **21 Wiki pages plus `_Sidebar.md`**: Home, Wiki Directory, and 19 guides. The audited source baseline is FlagQuantum **0.3.1**, commit `5714b569cfc94e212b6d175eb7c87e1f36d8cf9d`.

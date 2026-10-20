@@ -6,6 +6,8 @@ Model discrete circuit noise, separate readout errors from quantum-state evoluti
 
 Install the core package using [Installation and Compatibility](Installation-and-Compatibility). Familiarity with [Core Concepts](Core-Concepts), [Building and Simulating Circuits](Building-and-Simulating-Circuits), and [Choosing a Simulation Method](Choosing-a-Simulation-Method) is helpful.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Choose a Noise Workflow
 
 | Workflow | Interface | What it computes | Main limitation |
@@ -21,10 +23,17 @@ These methods answer different questions. A circuit channel acts at an explicit 
 
 For a Kraus channel,
 
-$$
+```math
 \rho' = \sum_k K_k\rho K_k^\dagger,\qquad
 \sum_k K_k^\dagger K_k = I.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`\rho\mapsto\sum_k K_k\rho K_k^\dagger`$ | `fq.run(circuit, options=options, outputs=[fq.density_matrix(), fq.probabilities()])` | Set options.mode to density_matrix; inline channels are exercised in noise_channels.py. |
+| $`\sum_k K_k^\dagger K_k=I`$ | `channel.kraus` | Channel factories expose the Kraus operators and validate completeness; the script below also checks an explicit damping reference. |
+| $`\rho=\rho^\dagger,\quad\mathrm{Tr}(\rho)=1`$ | `torch.allclose(rho, rho.mH, atol=1e-6)` | The script checks Hermiticity, trace, populations, expectations, and nonnegative eigenvalues. |
+
 
 “Exact density-matrix evolution” means applying the full channel instead of sampling noise histories. It still has floating-point error, and its accuracy as a hardware model depends on the supplied assumptions and parameters.
 
@@ -82,6 +91,15 @@ for name, circuit, populations, expected_x, expected_z in cases:
     assert abs(torch.trace(rho).real.item() - 1) < 1e-6
     assert torch.linalg.eigvalsh(rho).min().item() >= -1e-6
     print(f'{name}: P={[round(v, 6) for v in p.tolist()]}, <X>={x:.6f}, <Z>={z:.6f}')
+# Independently apply amplitude-damping Kraus matrices to |1><1|.
+from flagquantum.noise import amplitude_damping_channel
+channel = amplitude_damping_channel(0.25, dtype=torch.complex128)
+rho_in = torch.diag(torch.tensor([0.0, 1.0], dtype=torch.complex128))
+identity = torch.eye(2, dtype=torch.complex128)
+completeness = sum(k.mH @ k for k in channel.kraus)
+rho_reference = sum(k @ rho_in @ k.mH for k in channel.kraus)
+assert torch.allclose(completeness, identity, atol=1e-12)
+assert torch.allclose(rho, rho_reference, atol=1e-6)
 print('Analytic channel and density-matrix checks passed.')
 ```
 
@@ -156,10 +174,17 @@ Models support versioned `to_dict()` / `from_dict()` serialization and a content
 
 T1, T2, and duration must use the same time unit. Require positive T1/T2, nonnegative duration, and `T2 <= 2*T1`. At zero equilibrium excited population,
 
-$$
+```math
 P_1(t)=P_1(0)e^{-t/T_1},\qquad
 \rho_{01}(t)=\rho_{01}(0)e^{-t/T_2}.
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`P_1(t)=e^{-t/T_1}`$ | `math.exp(-duration / t1)` | noise_thermal.py starts in the excited state, so P1(0)=1. |
+| $`\langle X\rangle(t)=e^{-t/T_2}`$ | `math.exp(-duration / t2)` | For the initial plus state, real coherence gives this X expectation. |
+| $`\mathcal E_{T_1,T_2,t}`$ | `thermal_relaxation_channel(t1, t2, duration, dtype=torch.complex128)` | Apply after X or H, then compare both measured quantities with the exponentials, with tolerance 1e-6. |
+
 
 Save as `noise_thermal.py`:
 
@@ -306,10 +331,18 @@ The stable `mode="auto"` route can select noisy MPS when a density matrix exceed
 
 For a time-independent Hamiltonian and Markovian collapse operators, the solver integrates
 
-$$
+```math
 \frac{d\rho}{dt}=-i[H,\rho]+\sum_j\left(
 L_j\rho L_j^\dagger-\frac12\{L_j^\dagger L_j,\rho\}\right).
-$$
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`\dot\rho=-i[H,\rho]+\mathcal D(\rho)`$ | `result = fql.run(plan)` | noise_lindblad.py builds a plan with a fixed Hamiltonian, time grid, and collapse operators. |
+| $`L=\sqrt\kappa\lvert0\rangle\langle1\rvert`$ | `fql.amplitude_damping(rate=rate, qubit=0)` | The collapse operator uses inverse-time rate kappa, not a per-gate probability. |
+| $`P_1(t)=e^{-\kappa t}`$ | `expected_p1 = torch.exp(-rate * times)` | The zero-drive case is checked against result.populations[:, 1], with atol=1e-8. |
+| $`\langle Z\rangle(t)=1-2P_1(t)`$ | `1 - 2 * expected_p1` | Compare against result.expectation('z'), with atol=1e-8. Hermiticity, positivity, and trace drift are checked too. |
+
 
 The helper `fql.amplitude_damping(rate, qubit)` represents `L = sqrt(rate)|0><1|`. Its rate has units of inverse time and is **not a probability**. With no drive and an initially excited qubit, `P1(t)=exp(-rate*t)`. The equivalent finite-interval damping probability is `gamma=1-exp(-rate*duration)` for this decay-only model. Do not substitute a per-gate probability directly for a physical rate.
 

@@ -4,6 +4,8 @@ Choose between statevector, matrix product state (MPS), and general tensor-netwo
 
 **Version:** FlagQuantum 0.3.1. All three complete scripts below were verified on macOS Apple Silicon with Python 3.12.14 and PyTorch 2.14.1 using local CPU execution. They require the core installation from [Installation and Compatibility](Installation-and-Compatibility); the demonstrated native PyTorch paths do not require the optional JAX or cotengra packages.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. A Practical Starting Point
 
 | Method | Representation | Good starting scenarios | Main limitation |
@@ -83,6 +85,19 @@ General tensor-network contraction can be exact up to floating-point precision. 
 A full statevector or full probability array has `2**n` entries regardless of how efficiently the internal state was represented. Computing a large dense output can therefore dominate a compressed calculation. Marginals also grow exponentially with the number of selected qubits.
 
 The scripts below request small outputs and explicitly select each mode. They disable backend fallback and disallow approximate execution. These settings do not make an unsupported workload supported, impose a memory budget, or guarantee a particular numerical tolerance.
+
+### Compare Representations and Quantities in Code
+
+| Formula / quantity | Corresponding code excerpt | What the scripts verify |
+| --- | --- | --- |
+| $`N_{\mathrm{amplitudes}}=B2^n`$ | `statevector_elements = batch_size * (2 ** n_qubits)` | This is an allocation estimate, not a measured peak-memory value. |
+| $`M_{\mathrm{state}}=B2^n s`$ | `statevector_elements * torch.tensor([], dtype=torch.complex64).element_size()` | s is bytes per complex value; exclude work buffers and autograd storage. |
+| $`\lvert\psi\rangle=\cos(0.3)\lvert00\rangle+\sin(0.3)\lvert11\rangle`$ | `fq.Circuit(2).ry(0, 0.6).cx(0, 1)` | The same circuit is evaluated in all three modes. |
+| $`\langle Z_0\rangle=\cos(0.6),\quad\langle Z_0Z_1\rangle=1`$ | `expected_z = torch.cos(torch.tensor(0.6)).item()` | compare_simulation_methods.py checks the named expectations. |
+| $`d\langle Z_0\rangle/d\theta=-\sin\theta`$ | `expected = -torch.sin(torch.tensor(0.6))` | compare_simulation_gradients.py checks all three gradient paths, with atol=1e-5. |
+| $`\chi_{\mathrm{product}}=1,\quad\chi_{\mathrm{GHZ}}=2`$ | `state.bond_dims`, `state.max_bond` | inspect_mps_bonds.py checks normalization and the GHZ maximum bond. |
+
+MPS storage roughly follows $`O(n\chi^2)`$ for qubits with bounded bond dimension; this describes the representation, not the peak memory or runtime of a particular implementation. The memory expressions are estimates; the scripts below validate values, gradients, and bonds on small circuits.
 
 ### Example 1: Compare the Same Circuit Across All Three Methods
 

@@ -6,6 +6,8 @@ Build a calibration-conditioned model of a mapped quantum processor, predict mea
 
 Use [Noise and Open-System Simulation](Noise-and-Open-System-Simulation), [Cloud and Quantum Hardware Execution](Cloud-and-Quantum-Hardware-Execution), and [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions) alongside this guide.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. What a Digital Twin Represents
 
 A `QPUDigitalTwin` combines a frozen calibration snapshot, an explicit logical-to-physical qubit mapping, and a provider-neutral noise model. `predict(circuit)` returns both ideal and model-conditioned full computational-basis output distributions.
@@ -176,9 +178,16 @@ A sparse public snapshot may omit the durations or usable calibration required b
 
 For two distributions, total variation distance is
 
-$$
-\operatorname{TVD}(p,q)=\frac12\sum_x |p(x)-q(x)|.
-$$
+```math
+\mathrm{TVD}(p,q)=\frac12\sum_x |p(x)-q(x)|.
+```
+
+| Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
+| --- | --- | --- |
+| $`q(x)=N_x/\sum_yN_y`$ | `report = prediction.compare_counts(counts)` | twin_compare.py uses synthetic counts and reports their normalized probabilities. |
+| $`\mathrm{TVD}(p,q)=\tfrac12\sum_x\lvert p(x)-q(x)\rvert`$ | `0.5 * sum(abs(p - q) for p, q in zip(prediction.twin_probabilities, report.hardware_probabilities))` | Independently recomputed below and compared with report.twin_hardware_total_variation. |
+| $`\Delta=\mathrm{TVD}(p_{\mathrm{ideal}},q)-\mathrm{TVD}(p_{\mathrm{twin}},q)`$ | `report.ideal_hardware_total_variation - report.twin_hardware_total_variation` | A positive improvement is a closer classical distribution for this fixture; it is not proof of QPU predictive validity. |
+
 
 It lies between 0 and 1; smaller means closer output distributions. When an agreement score is presented as `1-TVD`, it describes this classical distribution comparison, not quantum-state fidelity or the probability that an individual shot is correct.
 
@@ -194,6 +203,10 @@ prediction = build_twin().predict(bell_circuit())
 counts = {'00': 500, '01': 35, '10': 35, '11': 454}
 report = prediction.compare_counts(counts)
 assert report.shots == 1024
+# Independently evaluate the TVD equation with the same basis ordering.
+tvd_reference = 0.5 * sum(abs(p - q) for p, q in zip(
+    prediction.twin_probabilities, report.hardware_probabilities))
+assert abs(report.twin_hardware_total_variation - tvd_reference) < 1e-12
 assert abs(sum(report.hardware_probabilities) - 1) < 1e-12
 assert abs(report.total_variation_improvement - (
     report.ideal_hardware_total_variation - report.twin_hardware_total_variation)) < 1e-12

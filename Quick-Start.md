@@ -6,6 +6,8 @@ Build a Bell-state circuit, inspect its exact probabilities, and train a paramet
 
 **Requirements:** Python 3.10–3.12 and an internet connection for installation. Both examples run locally without a GPU, cloud account, or quantum hardware.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Create a Python Environment
 
 Use a supported Python interpreter. On macOS or Linux, replace `python3` with `python3.12` if needed:
@@ -112,6 +114,17 @@ The results are exact simulator probabilities, subject to floating-point precisi
 ## 4. Train a Parameterized Circuit
 
 Next, replace the fixed Hadamard gate with a trainable Y rotation. We minimize the expectation value of Pauli Z on qubit 0, written as `<Z0>`.
+
+### Read the Training Equations Beside the Code
+
+| Formula | Code in train_circuit.py | Meaning |
+| --- | --- | --- |
+| $`\lvert\psi(\theta)\rangle=\mathrm{CX}_{0\to1}(R_Y(\theta)\otimes I)\lvert00\rangle`$ | `fq.Circuit(2).ry(0, parameters[0]).cx(0, 1)` | Builder prepares a trainable entangled state. |
+| $`z(\theta)=\langle Z_0\rangle=\cos\theta`$ | `model()` | The module's default policy reads Z on qubit 0. |
+| $`L(\theta)=z(\theta)`$ | `objective=lambda z: z.mean()` | Minimize the Z expectation itself; this example has no target-matching squared loss. |
+| $`dL/d\theta=-\sin\theta`$ | `fq.train(...)` | The helper runs backward and optimizer steps; the detailed gradient check is in Training Parameterized Circuits. |
+
+See [From Papers and Equations to FlagQuantum Code](From-Papers-and-Equations-to-FlagQuantum-Code) for explicit gradient and matrix checks. Here the training script verifies the learned expectation decreases and finishes below -0.99.
 
 Create `train_circuit.py`:
 

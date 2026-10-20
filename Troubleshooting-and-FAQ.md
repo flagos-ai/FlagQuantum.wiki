@@ -4,6 +4,8 @@ Use this guide to isolate installation, execution, result-reading, and training 
 
 **Scope:** FlagQuantum **0.3.1**. The two complete Python examples below were verified on October 20, 2026 with Python 3.12.14, PyTorch 2.13.0, and macOS ARM64 using CPU statevector execution. Accelerator and multi-node remedies describe diagnostic steps; they were not validated on accelerator hardware in this guide. Main-branch documentation can describe features newer than this release.
 
+**Formula/code review — October 20, 2026:** The equations are paired with code excerpts, and the local CPU examples were re-run with Python 3.12.14 and PyTorch 2.13.0. See the [review record](Documentation-Guide#formula-and-code-review-october-20-2026) for executed commands, distributed checks, and untested hardware/provider paths. Earlier environment and output records are retained.
+
 ## 1. Find the Right Starting Point
 
 | Symptom | First check | Detailed guide |
@@ -172,6 +174,15 @@ Finite-shot measurement is random. Exact simulator probabilities are not integer
 For a Pauli-Z measurement, `P(0) = (1 + <Z>)/2`. An expectation of `0.25` is therefore not a probability of `0.25`.
 
 ## 6. Autograd and Training Problems
+
+### Compare the Objective and Its Derivative
+
+| Formula | Code in faq_gradients.py | Diagnostic |
+| --- | --- | --- |
+| $`p(0)=(1+\langle Z\rangle)/2`$ | `(1 + prediction) / 2` | Probability conversion only; prediction is the Z expectation. |
+| $`L=(\langle Z\rangle-t)^2`$ | `loss = (prediction - target).square().mean()` | Require a real scalar with requires_grad=True. |
+| $`dL/d\theta=-2(\cos\theta-t)\sin\theta`$ | `expected_gradient = -2 * (torch.cos(theta.detach()) - target) * torch.sin(theta.detach())` | The script compares theta.grad before updating parameters. |
+| $`\theta_{t+1}=\theta_t-0.1\nabla L`$ | `optimizer.step()` | SGD is configured with lr=0.1; the post-update loss must decrease in this bounded example. |
 
 Save this minimal trainability check as `faq_gradients.py`:
 
