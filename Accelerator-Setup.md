@@ -370,6 +370,7 @@ Record Python, FlagQuantum and PyTorch versions, vendor build labels, driver/SDK
 
 ## Continue Learning and Sources
 
+- [Distributed Simulation and Training](Distributed-Simulation-and-Training): sharding, communication preflight, and a verified two-worker training workflow.
 - [Installation and Compatibility](Installation-and-Compatibility): complete package-platform requirements.
 - [Choosing a Simulation Method](Choosing-a-Simulation-Method): representation choice and resource limits.
 - [Training Parameterized Circuits](Training-Parameterized-Circuits) and [Hybrid Classical-Quantum Models](Hybrid-Classical-Quantum-Models): longer training workflows.
