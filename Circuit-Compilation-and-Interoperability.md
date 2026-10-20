@@ -62,10 +62,10 @@ These level numbers select FlagQuantum's pass sequences; they do not promise ide
 
 | Mathematical requirement | Corresponding code / check | Scope |
 | --- | --- | --- |
-| $`U_{\mathrm{optimized}}\lvert00\rangle=U_{\mathrm{original}}\lvert00\rangle`$ | Compare the two statevectors with torch.allclose. | compile_optimize.py checks this chosen input, not an exhaustive unitary proof. |
-| $`R_Y(0)=I`$ | The trainable zero-angle RY gate remains in the optimized program. | A numerical identity at one parameter value need not be removable during training. |
-| $`\langle X\rangle_{R_Y(\theta)\lvert0\rangle}=\sin\theta`$ | Request fq.expectation(fq.X(0)) after optimization. | The value is zero at theta=0. |
-| $`d\langle X\rangle/d\theta=\cos\theta=1\;\;(\theta=0)`$ | Differentiate the optimized result and assert the gradient is 1. | Preserving the forward state alone would not catch an erased derivative. |
+| $`U_{\mathrm{optimized}}\lvert00\rangle=U_{\mathrm{original}}\lvert00\rangle`$ | `torch.allclose(state(original), state(optimized), atol=1e-6)` | compile_optimize.py checks this chosen input, not an exhaustive unitary proof. |
+| $`R_Y(0)=I`$ | `assert len(trainable.instructions) == 1` | A numerical identity at one parameter value need not be removable during training. |
+| $`\langle X\rangle_{R_Y(\theta)\lvert0\rangle}=\sin\theta`$ | `fq.expectation(fq.X(0))` | The value is zero at theta=0. |
+| $`d\langle X\rangle/d\theta=\cos\theta=1\;\;(\theta=0)`$ | `value.backward()`<br>`torch.allclose(theta.grad, torch.ones_like(theta))` | Preserving the forward state alone would not catch an erased derivative. |
 
 Save as `compile_optimize.py`:
 

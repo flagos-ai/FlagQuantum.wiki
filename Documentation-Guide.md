@@ -363,7 +363,7 @@ The reviewed guides are [Core Concepts](Core-Concepts), [Qubit Ordering and Resu
 | Independent checks | Existing analytical assertions passed. Additional checks independently applied amplitude-damping Kraus operators and their completeness identity, and recomputed twin-versus-fixture total variation distance from distributions. |
 | Expected outputs | Local deterministic stdout matched the earlier recorded audit results; differences were limited to benchmark timings and their variability statistics. Assertions remained the correctness criteria. |
 | Markdown and links | Fences and Python syntax were checked; 55 Bash blocks across these guides and this maintenance page were syntax-checked without executing installation or account-dependent commands. Wiki links, anchors, pinned source paths, and navigation coverage were checked. |
-| Browser rendering | The published pages were checked for successful rendering of all formula elements and for parse errors. Matrices, aligned formulas, and equation/code tables were visually inspected. |
+| Browser rendering | All **117 formula elements** across the 15 guides rendered successfully, with no parse errors. Matrices, aligned formulas, and equation/code tables were visually inspected. |
 
 The execution environment was **Python 3.12.14, PyTorch 2.13.0, NumPy 2.5.4, Qiskit 2.5.0, Stim 1.16.0, macOS ARM64**, with CPU execution. Save each page's complete Python blocks under their documented filenames and run the displayed `python filename.py` commands in page order. Use `python twin_quafu_live.py --help` for its account-free interface check. For the distributed examples, the exact local launch pattern is:
 

@@ -185,7 +185,7 @@ For two distributions, total variation distance is
 | Formula / mathematical operation | Corresponding code excerpt | Check / interpretation |
 | --- | --- | --- |
 | $`q(x)=N_x/\sum_yN_y`$ | `report = prediction.compare_counts(counts)` | twin_compare.py uses synthetic counts and reports their normalized probabilities. |
-| $`\mathrm{TVD}(p,q)=\tfrac12\sum_x\lvert p(x)-q(x)\rvert`$ | `0.5 * sum(abs(p - q) for p, q in zip(prediction.twin_probabilities, report.hardware_probabilities))` | Independently recomputed below and compared with report.twin_hardware_total_variation. |
+| $`\mathrm{TVD}(p,q)=\tfrac12\sum_x\lvert p(x)-q(x)\rvert`$ | `0.5 * sum(abs(p - q) for p, q in zip(prediction.twin_probabilities, report.hardware_probabilities))` | Independently recomputed below and checked against the reported twin-versus-counts TVD. |
 | $`\Delta=\mathrm{TVD}(p_{\mathrm{ideal}},q)-\mathrm{TVD}(p_{\mathrm{twin}},q)`$ | `report.ideal_hardware_total_variation - report.twin_hardware_total_variation` | A positive improvement is a closer classical distribution for this fixture; it is not proof of QPU predictive validity. |
 
 

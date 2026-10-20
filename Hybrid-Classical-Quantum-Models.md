@@ -44,13 +44,15 @@ The following excerpts use `HybridRegressor` and the training scripts below. For
 | Formula | Corresponding code | Shape / validation |
 | --- | --- | --- |
 | $`a=\pi\tanh(W_e x+b_e)`$ | `angles = torch.pi * self.encoder(inputs)` | `(B, 1)` to `(B, 2)`; encoder includes Linear then Tanh. |
-| $`U=R_Y^{(1)}(\theta_1)R_Y^{(0)}(\theta_0)\mathrm{CX}_{0\to1}R_Y^{(1)}(a_1)R_Y^{(0)}(a_0)`$ | `quantum_circuit(parameters, encoded_inputs)` | Read matrix factors right to left; the builder appends the five gates in execution order. |
+| $`U_{\mathrm{enc}}=R_Y^{(0)}(a_0)R_Y^{(1)}(a_1)`$ | `circuit.ry(0, encoded_inputs[:, 0])`<br>`circuit.ry(1, encoded_inputs[:, 1])` | Encode each batch row's two input angles. |
+| $`U_{\mathrm{ent}}=\mathrm{CX}_{0\to1}`$ | `circuit.cx(0, 1)` | Entangle after encoding. |
+| $`U_{\mathrm{var}}=R_Y^{(0)}(\theta_0)R_Y^{(1)}(\theta_1)`$ | `circuit.ry(0, parameters[0])`<br>`circuit.ry(1, parameters[1])` | Apply shared trainable angles after CX. |
 | $`z=(\langle Z_0\rangle,\langle Z_1\rangle)`$ | `quantum_features = self.quantum(angles)` | Policy selects separate Z outputs, yielding `(B, 2)`. |
 | $`\hat y=W_rz+b_r`$ | `return self.readout(quantum_features)` | Linear readout yields `(B, 1)`. |
 | $`L=B^{-1}\sum_b(\hat y_b-x_b^2)^2`$ | `torch.nn.functional.mse_loss(predictions, targets)` | targets = inputs.square(); both have shape `(B, 1)`. |
 | $`\nabla_{W_e,b_e,\theta,W_r,b_r}L`$ | `loss.backward()` | check_hybrid_gradients.py asserts finite, nonzero aggregate gradients in every component. |
 
-Shared quantum parameters `parameters[0:2]` are reused across all batch rows, while each row has its own encoded angles. A tensor detach between the encoder and quantum layer would remove the encoder's chain-rule gradient.
+The complete unitary is $`U=U_{\mathrm{var}}U_{\mathrm{ent}}U_{\mathrm{enc}}`$; matrix factors act right to left. Rotations on different qubits commute within each rotation layer. Shared quantum parameters `parameters[0:2]` are reused across all batch rows, while each row has its own encoded angles. A tensor detach between the encoder and quantum layer would remove the encoder's chain-rule gradient.
 
 ## 3. Create the Shared Model File
 
