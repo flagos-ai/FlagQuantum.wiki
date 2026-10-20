@@ -285,6 +285,7 @@ Adding qubits or changing simulation method can change resource requirements and
 
 ## Continue Learning and References
 
+- [Choosing a Simulation Method](Choosing-a-Simulation-Method): representations, selection criteria, and verified output and gradient comparisons.
 - [Training Parameterized Circuits](Training-Parameterized-Circuits): scalar objectives, optimizer updates, and training summaries.
 - [Building and Simulating Circuits](Building-and-Simulating-Circuits): gates, simulator execution, and output requests.
 - [Core Concepts](Core-Concepts): observables, module outputs, and automatic differentiation.

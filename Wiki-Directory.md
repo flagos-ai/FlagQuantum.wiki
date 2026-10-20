@@ -2,7 +2,7 @@
 
 This page defines the documentation structure for the FlagQuantum Wiki.
 
-**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits), [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
+**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits), [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models), [Choosing a Simulation Method](https://github.com/flagos-ai/FlagQuantum/wiki/Choosing-a-Simulation-Method), and this directory. Other dedicated guides listed below are **planned**. Use the existing repository resources while they are developed.
 
 ## Start Here
 
@@ -34,11 +34,11 @@ Current resource: [Runnable examples](https://github.com/flagos-ai/FlagQuantum/t
 
 ## Execution
 
-| Planned page | Scope |
+| Page | Scope |
 | --- | --- |
-| Choosing a Simulation Method | Statevector, MPS, and tensor-network methods, resource needs, and limitations. |
-| Accelerator Setup | Supported accelerator paths and environment-specific setup. |
-| Distributed Simulation and Training | Supported distributed workflows, launch requirements, and validation boundaries. |
+| [Choosing a Simulation Method](https://github.com/flagos-ai/FlagQuantum/wiki/Choosing-a-Simulation-Method) — Published | Statevector, MPS, and tensor-network methods, resource needs, and limitations. |
+| Accelerator Setup — Planned | Supported accelerator paths and environment-specific setup. |
+| Distributed Simulation and Training — Planned | Supported distributed workflows, launch requirements, and validation boundaries. |
 
 Current resources: [Capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md) and [repository documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs).
 
@@ -72,7 +72,7 @@ Current resources: [Issues](https://github.com/flagos-ai/FlagQuantum/issues), [C
 3. Fundamentals: Core Concepts; Qubit Ordering and Result Conventions — both published
 4. Building and Simulating Circuits; Training Parameterized Circuits; Hybrid Classical-Quantum Models — published
 5. Troubleshooting and FAQ
-6. Remaining tutorials, execution guides, and advanced topics
+6. Choosing a Simulation Method — published; remaining execution guides and advanced topics — planned
 
 ## Page Template
 

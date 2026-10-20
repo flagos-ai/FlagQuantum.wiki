@@ -19,6 +19,7 @@
 - [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts)
 - [Fundamentals](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#fundamentals)
 - [Tutorials](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#tutorials)
+- [Choosing a Simulation Method](https://github.com/flagos-ai/FlagQuantum/wiki/Choosing-a-Simulation-Method)
 - [Execution](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#execution)
 - [Advanced Topics](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#advanced-topics)
 - [Support and Contribution](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#support-and-contribution)
