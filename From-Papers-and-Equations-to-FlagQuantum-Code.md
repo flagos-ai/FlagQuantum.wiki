@@ -29,6 +29,8 @@ Start with the paper's definitions and assumptions, then derive the computation 
 
 **Paper definitions → mathematical derivation → tensor shapes and conventions → FlagQuantum implementation → independent numerical checks.**
 
+Read each derivation together with the equation/code table immediately below it. The tables show implementation excerpts; the complete runnable files follow the derivations. Matching equation numbers also appear in the script comments.
+
 For each equation, record its equation number, the symbols it introduces, its inputs and outputs, and the code that implements it. Keep fixed constants, trainable parameters, classical inputs, and random variables distinct.
 
 | Mathematical object | Implementation in this guide | What to verify |
@@ -80,12 +82,24 @@ E(\theta)=\langle Z\rangle=p(0)-p(1)=\cos\theta,
 \qquad E'(\theta)=-\sin\theta.
 ```
 
+| Equation | Corresponding Python | Meaning |
+| --- | --- | --- |
+| $`R_Y(\theta)\lvert0\rangle`$ | `circuit = fq.Circuit(1, dtype=torch.complex128).ry(0, theta)` | Apply the paper's rotation to the default zero state. |
+| $`E(\theta)=\langle Z\rangle`$ | `request = fq.expectation(fq.Z(0), name="z")`<br>`energy = fq.run(circuit, outputs=request, options=options).expectation("z").squeeze(0)` | Request the observable, then read a scalar expectation. |
+| $`E(\theta)=\cos\theta`$ | `torch.testing.assert_close(energy, theta.cos())` | Compare the simulator value with the derived expression. |
+| $`dE/d\theta=-\sin\theta`$ | `gradient, = torch.autograd.grad(energy, theta)`<br>`torch.testing.assert_close(gradient, -theta.sin())` | Differentiate the implementation and check the derivative. |
+
 If a paper instead defines $`U(\theta)=e^{-i\theta Y}`$, implement **`ry(0, 2 * theta)`**. The chain rule gives
 
 ```math
 E_{\mathrm{paper}}(\theta)=\cos(2\theta),\qquad
 \frac{d E_{\mathrm{paper}}}{d\theta}=-2\sin(2\theta).
 ```
+
+| Paper convention | Code that preserves the chain rule |
+| --- | --- |
+| $`U(\theta)=e^{-i\theta Y}=R_Y(2\theta)`$ | `paper_energy = z_expectation(2 * theta)` |
+| $`dE_{\mathrm{paper}}/d\theta=-2\sin(2\theta)`$ | `paper_gradient, = torch.autograd.grad(paper_energy, theta)`<br>`torch.testing.assert_close(paper_gradient, -2 * (2 * theta).sin())` |
 
 Passing `theta` directly to `ry` would implement a different model. Converting `2 * theta` to a Python number would disconnect its gradient.
 
@@ -149,6 +163,15 @@ Consider the dimensionless Hamiltonian
 H=0.7Z_0+0.2Z_1+0.4X_0X_1-0.3Z_0Z_1.
 ```
 
+| Mathematical term | Observable request in `evaluate` | Coefficient |
+| --- | --- | --- |
+| $`0.7Z_0`$ | `fq.expectation(fq.Z(0), name="z0")` | `0.7` |
+| $`0.2Z_1`$ | `fq.expectation(fq.Z(1), name="z1")` | `0.2` |
+| $`0.4X_0X_1`$ | `fq.expectation(fq.X(0) @ fq.X(1), name="xx")` | `0.4` |
+| $`-0.3Z_0Z_1`$ | `fq.expectation(fq.Z(0) @ fq.Z(1), name="zz")` | `-0.3` |
+
+The requests and `COEFFICIENTS = torch.tensor([0.7, 0.2, 0.4, -0.3], dtype=REAL)` use the same term order. Swapping result order without swapping coefficients changes the Hamiltonian.
+
 We minimize its energy over the trial state
 
 **Equation (2).**
@@ -158,6 +181,14 @@ We minimize its energy over the trial state
 \mathrm{CX}_{0\rightarrow1}
 \bigl(R_Y(\theta_0)\otimes R_Y(\theta_1)\bigr)\lvert00\rangle.
 ```
+
+| Formula operation, in execution order | Circuit code |
+| --- | --- |
+| Prepare $`\lvert00\rangle`$ | `circuit = fq.Circuit(2, dtype=COMPLEX)` |
+| Apply $`R_Y(\theta_0)\otimes R_Y(\theta_1)`$ | `circuit.ry(0, theta[0]).ry(1, theta[1])` |
+| Apply $`\mathrm{CX}_{0\rightarrow1}`$ | `circuit.cx(0, 1)` |
+
+The last two code rows are chained together in the complete script. Parameter $`\theta_0`$ maps to `theta[0]`, and $`\theta_1`$ maps to `theta[1]`.
 
 Equation (2) becomes `.ry(0, theta[0]).ry(1, theta[1]).cx(0, 1)`: rotations execute first, then controlled-X. The first two gates commute because they act on different qubits; moving controlled-X ahead of them would generally change the model.
 
@@ -172,6 +203,15 @@ Let $`c_j=\cos(\theta_j/2)`$ and $`s_j=\sin(\theta_j/2)`$. Before controlled-X, 
 \begin{pmatrix}c_0c_1\\c_0s_1\\s_0s_1\\s_0c_1\end{pmatrix}.
 ```
 
+| State entry | Statevector position | Analytical value |
+| --- | --- | --- |
+| Amplitude of `00` | `state[0]` | `c0 * c1` |
+| Amplitude of `01` | `state[1]` | `c0 * s1` |
+| Amplitude of `10` | `state[2]` | `s0 * s1` |
+| Amplitude of `11` | `state[3]` | `s0 * c1` |
+
+Here `state = result.statevector().squeeze(0)`, `c0, c1 = (theta / 2).cos().unbind()`, and `s0, s1 = (theta / 2).sin().unbind()`. The validation below constructs this analytical state and compares all four amplitudes, then checks an independent dense matrix implementation.
+
 For real amplitudes $`a_{00},a_{01},a_{10},a_{11}`$, diagonal Pauli products are signed probability sums, while $`X_0X_1`$ exchanges both bits:
 
 **Equation (4).**
@@ -185,6 +225,15 @@ For real amplitudes $`a_{00},a_{01},a_{10},a_{11}`$, diagonal Pauli products are
 \end{aligned}
 ```
 
+| Derived expectation | Simulator result | Analytical reference in `expected_terms` |
+| --- | --- | --- |
+| $`\langle Z_0\rangle=\cos\theta_0`$ | `result.expectation("z0")` | `a.cos()` |
+| $`\langle Z_1\rangle=\cos\theta_0\cos\theta_1`$ | `result.expectation("z1")` | `a.cos() * b.cos()` |
+| $`\langle X_0X_1\rangle=\sin\theta_0`$ | `result.expectation("xx")` | `a.sin()` |
+| $`\langle Z_0Z_1\rangle=\cos\theta_1`$ | `result.expectation("zz")` | `b.cos()` |
+
+In the script, `a, b = theta.unbind()` gives the scalar tensors for $`\theta_0,\theta_1`$. `torch.stack(..., dim=-1)` preserves the result order and builds `terms` with shape `(1, 4)`.
+
 For general complex amplitudes, use absolute squares for probabilities and the real part of conjugate overlap terms for $`X_0X_1`$. The simplified real-amplitude expressions above apply to this ansatz.
 
 Substituting (4) into (1) gives an independently checkable energy:
@@ -197,6 +246,16 @@ E(\boldsymbol\theta)=0.7\cos\theta_0
 +0.4\sin\theta_0-0.3\cos\theta_1.
 ```
 
+| Formula step | Corresponding code | Shape |
+| --- | --- | --- |
+| Collect $`(\langle Z_0\rangle,\langle Z_1\rangle,\langle X_0X_1\rangle,\langle Z_0Z_1\rangle)`$ | `terms = torch.stack([result.expectation(name) for name in NAMES], dim=-1)` | `(1, 4)` |
+| Multiply each term by $`h_k`$ | `terms * COEFFICIENTS` | `(1, 4)` |
+| Sum over terms: $`E=\sum_k h_k\langle P_k\rangle`$ | `energy = (terms * COEFFICIENTS).sum(dim=-1)` | `(1,)` |
+| Select the single-circuit scalar | `scalar = energy.squeeze(0)` | `()` |
+| Check equation (5) | `torch.testing.assert_close(scalar, closed_form(theta), rtol=1e-9, atol=1e-9)` | Scalar comparison |
+
+`closed_form` translates the trigonometric expression literally; `evaluate` obtains the same quantity by executing the circuit. Keeping these two paths separate makes their agreement meaningful.
+
 Differentiate (5) term by term:
 
 **Equation (6).**
@@ -207,6 +266,15 @@ Differentiate (5) term by term:
 \partial_{\theta_1}E &=-0.2\cos\theta_0\sin\theta_1+0.3\sin\theta_1.
 \end{aligned}
 ```
+
+| Derivative | Literal formula implementation in `closed_gradient` |
+| --- | --- |
+| $`\partial_{\theta_0}E`$ | `-0.7 * a.sin() - 0.2 * a.sin() * b.cos() + 0.4 * a.cos()` |
+| $`\partial_{\theta_1}E`$ | `-0.2 * a.cos() * b.sin() + 0.3 * b.sin()` |
+| Simulator gradient $`\nabla_\theta E`$ | `gradient, = torch.autograd.grad(scalar, theta)` |
+| Compare both derivatives | `torch.testing.assert_close(gradient, closed_gradient(theta), rtol=1e-9, atol=1e-9)` |
+
+The first two rows are stacked into a `(2,)` tensor. Autograd differentiates the executed circuit path, while `closed_gradient` implements the paper-style derivation explicitly.
 
 ### Connect Each Equation to the Implementation
 
@@ -232,12 +300,14 @@ OPTIONS = fq.ExecutionOptions(
     precision="complex128", allow_backend_fallback=False,
     allow_approximate=False,
 )
+# Eq. (1): coefficients in z0, z1, xx, zz order.
 COEFFICIENTS = torch.tensor([0.7, 0.2, 0.4, -0.3], dtype=REAL)
 NAMES = ("z0", "z1", "xx", "zz")
 
 def evaluate(theta):
     # Rebuild the circuit for every forward pass; theta stays in the graph.
     circuit = fq.Circuit(2, dtype=COMPLEX)
+    # Eq. (2): rotations execute before controlled-X.
     circuit.ry(0, theta[0]).ry(1, theta[1]).cx(0, 1)
     result = fq.run(circuit, outputs=[
         fq.expectation(fq.Z(0), name="z0"),
@@ -246,15 +316,18 @@ def evaluate(theta):
         fq.expectation(fq.Z(0) @ fq.Z(1), name="zz"),
     ], options=OPTIONS)
     terms = torch.stack([result.expectation(name) for name in NAMES], dim=-1)
+    # Eq. (5): sum the weighted expectation values.
     energy = (terms * COEFFICIENTS).sum(dim=-1)
     return energy, terms, result
 
 def closed_form(theta):
+    # Eq. (5): independently derived scalar expression.
     a, b = theta.unbind()
     return (0.7 * a.cos() + 0.2 * a.cos() * b.cos()
             + 0.4 * a.sin() - 0.3 * b.cos())
 
 def closed_gradient(theta):
+    # Eq. (6): explicit derivatives with respect to theta[0] and theta[1].
     a, b = theta.unbind()
     return torch.stack([
         -0.7 * a.sin() - 0.2 * a.sin() * b.cos() + 0.4 * a.cos(),
@@ -289,9 +362,16 @@ if __name__ == "__main__":
     reference_energy, reference_state, _ = dense_reference(theta)
     dense_gradient, = torch.autograd.grad(reference_energy, theta)
     a, b = theta.unbind()
+    # Eq. (4): check each observable before checking their weighted sum.
     expected_terms = torch.stack([a.cos(), a.cos() * b.cos(),
                                   a.sin(), b.cos()]).unsqueeze(0)
     torch.testing.assert_close(terms, expected_terms, rtol=1e-9, atol=1e-9)
+    # Eq. (3): compare all four amplitudes in |q0 q1> order.
+    c0, c1 = (theta / 2).cos().unbind()
+    s0, s1 = (theta / 2).sin().unbind()
+    analytical_state = torch.stack([c0*c1, c0*s1, s0*s1, s0*c1]).to(COMPLEX)
+    torch.testing.assert_close(result.statevector().squeeze(0), analytical_state,
+                               rtol=1e-9, atol=1e-9)
     torch.testing.assert_close(result.statevector().squeeze(0), reference_state,
                                rtol=1e-9, atol=1e-9)
     torch.testing.assert_close(scalar, closed_form(theta), rtol=1e-9, atol=1e-9)
@@ -299,6 +379,7 @@ if __name__ == "__main__":
     torch.testing.assert_close(gradient, closed_gradient(theta), rtol=1e-9, atol=1e-9)
     torch.testing.assert_close(gradient, dense_gradient, rtol=1e-9, atol=1e-9)
     with torch.no_grad():
+        # Eq. (7): independent plus/minus gate-angle evaluations.
         shifted = []
         for index in range(theta.numel()):
             shift = torch.zeros_like(theta)
@@ -352,6 +433,13 @@ E(\boldsymbol\theta+\tfrac{\pi}{2}\mathbf e_j)
 -E(\boldsymbol\theta-\tfrac{\pi}{2}\mathbf e_j)}{2}.
 ```
 
+| Formula component | Code inside the parameter-shift loop |
+| --- | --- |
+| $`(\pi/2)\mathbf e_j`$ | `shift = torch.zeros_like(theta)`<br>`shift[index] = torch.pi / 2` |
+| $`E(\theta+(\pi/2)\mathbf e_j)`$ | `plus = evaluate(theta + shift)[0].squeeze(0)` |
+| $`E(\theta-(\pi/2)\mathbf e_j)`$ | `minus = evaluate(theta - shift)[0].squeeze(0)` |
+| $`(E_+-E_-)/2`$ | `shifted.append((plus - minus) / 2)` |
+
 The script evaluates these shifted circuits explicitly. This check does not imply that the selected simulator's autograd internally uses parameter shift.
 
 If a paper reuses one parameter in several gates, differentiate each occurrence and sum the chain-rule contributions. Shifting the shared parameter globally by $`\pi/2`$ generally does **not** give (7). Rescaled angles need their scale factors too. For a nonlinear loss $`L=f(E)`$, apply the classical chain rule $`dL/d\theta=f'(E)\,dE/d\theta`$; substituting the full nonlinear loss into (7) is generally invalid. PyTorch autograd tracks these dependencies when all angle and loss operations remain differentiable tensors.
@@ -381,7 +469,26 @@ The smaller eigenvalues are $`-0.3-\sqrt{0.97}`$ and $`0.3-\sqrt{0.41}`$, respec
 \lambda_{\min}(H)=-0.3-\sqrt{0.97}\approx-1.284885780.
 ```
 
+| Mathematical check | Corresponding code in the training script |
+| --- | --- |
+| Find $`\lambda_{\min}(H)`$ | `exact_ground = torch.linalg.eigvalsh(hamiltonian).min()` |
+| Check equation (8), allowing roundoff | `assert final_energy >= exact_ground - 1e-9` |
+| Check that training reaches equation (9) | `torch.testing.assert_close(final_energy, exact_ground, rtol=0, atol=1e-6)` |
+
 The ansatz can reach this ground state: setting $`\theta_1=0`$ restricts it to the even subspace, and $`\theta_0=\pi+\arctan(0.4/0.9)`$ minimizes its energy. This is a special property of this small example; a general ansatz may not contain the true ground state.
+
+### Match the Optimization Equations to the Training Loop
+
+| Mathematical operation | PyTorch code | Interpretation |
+| --- | --- | --- |
+| Initialize $`\theta^{(0)}=(0.6,-0.4)`$ | `theta = torch.nn.Parameter(torch.tensor([0.6, -0.4], dtype=REAL))` | Register the two trainable angles. |
+| Define $`L(\theta)=E(\theta)`$ | `loss = evaluate(theta)[0].mean()` | For the one-circuit batch, the mean is its energy. |
+| Clear the previous gradient | `optimizer.zero_grad(set_to_none=True)` | Each iteration uses its own gradient. |
+| Compute $`g_t=\nabla_\theta L(\theta^{(t)})`$ | `loss.backward()` | The gradient is accumulated into `theta.grad`. |
+| Apply the Adam update | `optimizer.step()` | Use Adam's moment estimates and learning rate to update `theta`. |
+| Evaluate $`E(\theta^{(t+1)})`$ | `final_energy = evaluate(theta)[0].mean()` | Recompute after the last parameter update. |
+
+A formula such as $`\theta^{(t+1)}=\theta^{(t)}-\eta g_t`$ describes plain gradient descent. To implement that update directly, select `torch.optim.SGD([theta], lr=eta)` with its default zero momentum. The complete example uses Adam, whose update also depends on gradient history; matching a paper requires matching its actual optimizer.
 
 Save as **`train_paper_model.py`**, alongside **`paper_model.py`**:
 
