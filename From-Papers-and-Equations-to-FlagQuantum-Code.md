@@ -143,16 +143,20 @@ Rotation convention checks passed.
 
 Consider the dimensionless Hamiltonian
 
+**Equation (1).**
+
 ```math
-H=0.7Z_0+0.2Z_1+0.4X_0X_1-0.3Z_0Z_1. \tag{1}
+H=0.7Z_0+0.2Z_1+0.4X_0X_1-0.3Z_0Z_1.
 ```
 
 We minimize its energy over the trial state
 
+**Equation (2).**
+
 ```math
 \lvert\psi(\boldsymbol\theta)\rangle=
 \mathrm{CX}_{0\rightarrow1}
-\bigl(R_Y(\theta_0)\otimes R_Y(\theta_1)\bigr)\lvert00\rangle. \tag{2}
+\bigl(R_Y(\theta_0)\otimes R_Y(\theta_1)\bigr)\lvert00\rangle.
 ```
 
 Equation (2) becomes `.ry(0, theta[0]).ry(1, theta[1]).cx(0, 1)`: rotations execute first, then controlled-X. The first two gates commute because they act on different qubits; moving controlled-X ahead of them would generally change the model.
@@ -161,12 +165,16 @@ Equation (2) becomes `.ry(0, theta[0]).ry(1, theta[1]).cx(0, 1)`: rotations exec
 
 Let $`c_j=\cos(\theta_j/2)`$ and $`s_j=\sin(\theta_j/2)`$. Before controlled-X, the amplitudes are $`(c_0c_1,c_0s_1,s_0c_1,s_0s_1)`$. Controlled-X exchanges basis states `10` and `11`, giving
 
+**Equation (3).**
+
 ```math
 \lvert\psi\rangle=
-\begin{pmatrix}c_0c_1\\c_0s_1\\s_0s_1\\s_0c_1\end{pmatrix}. \tag{3}
+\begin{pmatrix}c_0c_1\\c_0s_1\\s_0s_1\\s_0c_1\end{pmatrix}.
 ```
 
 For real amplitudes $`a_{00},a_{01},a_{10},a_{11}`$, diagonal Pauli products are signed probability sums, while $`X_0X_1`$ exchanges both bits:
+
+**Equation (4).**
 
 ```math
 \begin{aligned}
@@ -174,26 +182,30 @@ For real amplitudes $`a_{00},a_{01},a_{10},a_{11}`$, diagonal Pauli products are
 \langle Z_1\rangle &= a_{00}^2-a_{01}^2+a_{10}^2-a_{11}^2=\cos\theta_0\cos\theta_1,\\
 \langle X_0X_1\rangle &=2(a_{00}a_{11}+a_{01}a_{10})=\sin\theta_0,\\
 \langle Z_0Z_1\rangle &=a_{00}^2-a_{01}^2-a_{10}^2+a_{11}^2=\cos\theta_1.
-\end{aligned} \tag{4}
+\end{aligned}
 ```
 
 For general complex amplitudes, use absolute squares for probabilities and the real part of conjugate overlap terms for $`X_0X_1`$. The simplified real-amplitude expressions above apply to this ansatz.
 
 Substituting (4) into (1) gives an independently checkable energy:
 
+**Equation (5).**
+
 ```math
 E(\boldsymbol\theta)=0.7\cos\theta_0
 +0.2\cos\theta_0\cos\theta_1
-+0.4\sin\theta_0-0.3\cos\theta_1. \tag{5}
++0.4\sin\theta_0-0.3\cos\theta_1.
 ```
 
 Differentiate (5) term by term:
+
+**Equation (6).**
 
 ```math
 \begin{aligned}
 \partial_{\theta_0}E &=-0.7\sin\theta_0-0.2\sin\theta_0\cos\theta_1+0.4\cos\theta_0,\\
 \partial_{\theta_1}E &=-0.2\cos\theta_0\sin\theta_1+0.3\sin\theta_1.
-\end{aligned} \tag{6}
+\end{aligned}
 ```
 
 ### Connect Each Equation to the Implementation
@@ -332,10 +344,12 @@ The assertions use absolute and relative tolerances of `1e-9`, rather than testi
 
 Each parameter occurs in exactly one gate $`e^{-i\theta_jY/2}`$, and the objective is a linear combination of exact expectations. Thus
 
+**Equation (7).**
+
 ```math
 \partial_{\theta_j}E(\boldsymbol\theta)=\frac{
 E(\boldsymbol\theta+\tfrac{\pi}{2}\mathbf e_j)
--E(\boldsymbol\theta-\tfrac{\pi}{2}\mathbf e_j)}{2}. \tag{7}
+-E(\boldsymbol\theta-\tfrac{\pi}{2}\mathbf e_j)}{2}.
 ```
 
 The script evaluates these shifted circuits explicitly. This check does not imply that the selected simulator's autograd internally uses parameter shift.
@@ -346,8 +360,10 @@ If a paper reuses one parameter in several gates, differentiate each occurrence 
 
 For a normalized pure state and Hermitian $`H`$, the variational principle gives
 
+**Equation (8).**
+
 ```math
-E(\boldsymbol\theta)\geq\lambda_{\min}(H). \tag{8}
+E(\boldsymbol\theta)\geq\lambda_{\min}(H).
 ```
 
 Here $`H`$ preserves even and odd computational-basis parity. In the ordered even basis (`00`, `11`) and odd basis (`01`, `10`), its two blocks are
@@ -359,8 +375,10 @@ H_{\mathrm{odd}}=\begin{pmatrix}0.8&0.4\\0.4&-0.2\end{pmatrix}.
 
 The smaller eigenvalues are $`-0.3-\sqrt{0.97}`$ and $`0.3-\sqrt{0.41}`$, respectively. Therefore,
 
+**Equation (9).**
+
 ```math
-\lambda_{\min}(H)=-0.3-\sqrt{0.97}\approx-1.284885780. \tag{9}
+\lambda_{\min}(H)=-0.3-\sqrt{0.97}\approx-1.284885780.
 ```
 
 The ansatz can reach this ground state: setting $`\theta_1=0`$ restricts it to the even subspace, and $`\theta_0=\pi+\arctan(0.4/0.9)`$ minimizes its energy. This is a special property of this small example; a general ansatz may not contain the true ground state.
