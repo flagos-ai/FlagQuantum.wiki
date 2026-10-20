@@ -35,7 +35,7 @@ If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` in place of `p
 python -m pip install "flagquantum==0.3.1" numpy
 ```
 
-The documented macOS binary installation target is Apple Silicon. For other installation paths, consult the [project installation instructions](https://github.com/flagos-ai/FlagQuantum#install-and-train-your-first-quantum-model).
+The documented macOS binary installation target is Apple Silicon. For other installation paths, consult the [project installation instructions](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/README.md#install-and-train-your-first-quantum-model).
 
 ### Linux or Windows with CPU-only PyTorch
 
@@ -183,9 +183,9 @@ If a problem persists, [open an issue](https://github.com/flagos-ai/FlagQuantum/
 
 ## Next Steps
 
-- [Explore runnable examples](https://github.com/flagos-ai/FlagQuantum/tree/main/examples).
-- [Build a hybrid classical-quantum model](https://github.com/flagos-ai/FlagQuantum/blob/main/examples/quick_start.py).
-- [Read the capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md) before choosing other simulation methods or execution targets.
+- [Explore runnable examples](https://github.com/flagos-ai/FlagQuantum/tree/v0.3.1/examples).
+- [Follow the Hybrid Classical-Quantum Models tutorial](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models), or inspect the [release example](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/examples/quick_start.py).
+- [Read the capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/generated/CAPABILITIES.md) before choosing other simulation methods or execution targets.
 - [Browse the Wiki directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory).
 
 The repository main branch may contain changes newer than this tutorial. Use the [v0.3.1 source](https://github.com/flagos-ai/FlagQuantum/tree/v0.3.1) when checking behavior for the pinned release.

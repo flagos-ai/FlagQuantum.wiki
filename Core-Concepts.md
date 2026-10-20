@@ -231,6 +231,6 @@ These examples demonstrate local, noiseless, differentiable CPU simulation. They
 - [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions): basis indices, selected qubits, samples, and counts.
 - [Quick Start](Quick-Start): train a circuit for multiple optimization steps.
 - [Installation and Compatibility](Installation-and-Compatibility): supported package versions and platform setup.
-- [Wiki Directory](Wiki-Directory): the documentation structure and planned guides.
+- [Wiki Directory](Wiki-Directory): the documentation structure and published guides.
 - [Release capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/generated/CAPABILITIES.md): supported workflows and limitations.
 - [Release circuit implementation](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/circuit.py), [output requests](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/observables/__init__.py), [execution results](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/result.py), and [module implementation](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/module.py).

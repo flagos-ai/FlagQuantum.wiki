@@ -310,5 +310,5 @@ These examples establish local CPU differentiability only. Sample counts, remote
 - [Core Concepts](Core-Concepts): observables, result containers, and autograd.
 - [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions): probability indices and measurement bitstrings.
 - [Quick Start](Quick-Start): a shorter expectation-minimization example.
-- [Wiki Directory](Wiki-Directory): available guides and planned topics.
+- [Wiki Directory](Wiki-Directory): published guides and topics.
 - [Release module implementation](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/module.py), [runtime policy](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/policy.py), and [training lifecycle and result fields](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/training.py).

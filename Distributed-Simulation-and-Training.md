@@ -369,7 +369,7 @@ The [release capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v
 - [Accelerator Setup](Accelerator-Setup): runtime detection and single-device checks.
 - [Choosing a Simulation Method](Choosing-a-Simulation-Method): representation tradeoffs.
 - [Training Parameterized Circuits](Training-Parameterized-Circuits): the local training lifecycle.
-- [Wiki Directory](Wiki-Directory): available and planned guides.
+- [Wiki Directory](Wiki-Directory): published guides.
 - [Release distributed namespace](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/experimental/distributed.py), [statevector training implementation](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/executors/statevector/training.py), and [multi-node runbook](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/guides/MULTINODE_RUNBOOK.md).
 - [Release MPS examples](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/examples/distributed_mps/README.md) and [capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/generated/CAPABILITIES.md).
 - [PyTorch torchrun documentation](https://docs.pytorch.org/docs/2.14/elastic/run.html) and [distributed communication documentation](https://docs.pytorch.org/docs/2.14/distributed.html).

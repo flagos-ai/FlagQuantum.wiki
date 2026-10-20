@@ -312,5 +312,5 @@ For other simulation representations, accelerator execution, or noise, consult t
 - [Core Concepts](Core-Concepts): parameters, observables, and automatic differentiation.
 - [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions): statevector indices, batch dimensions, and bitstrings.
 - [Quick Start](Quick-Start): a complete parameter-training example.
-- [Wiki Directory](Wiki-Directory): available and planned guides.
+- [Wiki Directory](Wiki-Directory): published guides.
 - [Release circuit implementation](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/circuit.py), [execution options](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/options.py), [output requests](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/observables/__init__.py), and [result accessors](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/result.py).

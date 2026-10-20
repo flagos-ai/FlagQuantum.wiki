@@ -2,7 +2,9 @@
 
 This page defines the documentation structure for the FlagQuantum Wiki.
 
-**Published:** [Home](https://github.com/flagos-ai/FlagQuantum/wiki), [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start), [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions), [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits), [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models), [Choosing a Simulation Method](https://github.com/flagos-ai/FlagQuantum/wiki/Choosing-a-Simulation-Method), [Accelerator Setup](https://github.com/flagos-ai/FlagQuantum/wiki/Accelerator-Setup), [Distributed Simulation and Training](https://github.com/flagos-ai/FlagQuantum/wiki/Distributed-Simulation-and-Training), [Troubleshooting and FAQ](https://github.com/flagos-ai/FlagQuantum/wiki/Troubleshooting-and-FAQ), [Circuit Compilation and Interoperability](https://github.com/flagos-ai/FlagQuantum/wiki/Circuit-Compilation-and-Interoperability), [Noise and Open-System Simulation](https://github.com/flagos-ai/FlagQuantum/wiki/Noise-and-Open-System-Simulation), [Quantum Error Correction Experiments](https://github.com/flagos-ai/FlagQuantum/wiki/Quantum-Error-Correction-Experiments), [Cloud and Quantum Hardware Execution](https://github.com/flagos-ai/FlagQuantum/wiki/Cloud-and-Quantum-Hardware-Execution), [QPU Digital Twins](https://github.com/flagos-ai/FlagQuantum/wiki/QPU-Digital-Twins), [Reproducibility and Benchmarks](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducibility-and-Benchmarks), [Development and Contribution Guide](https://github.com/flagos-ai/FlagQuantum/wiki/Development-and-Contribution-Guide), [Documentation Guide](https://github.com/flagos-ai/FlagQuantum/wiki/Documentation-Guide), and this directory. All guides in the initial directory are now published; maintain them alongside their versioned repository sources.
+**Status:** All **19 guides** listed below are published. [Home](https://github.com/flagos-ai/FlagQuantum/wiki) provides the learning overview, and the sidebar links to every guide.
+
+**Version baseline:** FlagQuantum **0.3.1**, commit [`5714b569cfc94e212b6d175eb7c87e1f36d8cf9d`](https://github.com/flagos-ai/FlagQuantum/tree/5714b569cfc94e212b6d175eb7c87e1f36d8cf9d). Each guide records its own validation scope. The [October 20, 2026 audit](https://github.com/flagos-ai/FlagQuantum/wiki/Documentation-Guide#wiki-audit-october-20-2026) rechecked the complete Wiki. Resource links to `main` below are current development references; use each guide's tagged sources for release behavior.
 
 ## Start Here
 
@@ -65,15 +67,16 @@ Current resources: [Capability catalog](https://github.com/flagos-ai/FlagQuantum
 
 Current resources: [Issues](https://github.com/flagos-ai/FlagQuantum/issues), [Contribution guide](https://github.com/flagos-ai/FlagQuantum/blob/main/CONTRIBUTING.md), and [Architecture](https://github.com/flagos-ai/FlagQuantum/blob/main/ARCHITECTURE.md).
 
-## Recommended Writing Order
+<a id="recommended-writing-order"></a>
 
-1. Quick Start — published
-2. Installation and Compatibility — published
-3. Fundamentals: Core Concepts; Qubit Ordering and Result Conventions — both published
-4. Building and Simulating Circuits; Training Parameterized Circuits; Hybrid Classical-Quantum Models — published
-5. Troubleshooting and FAQ — published
-6. Choosing a Simulation Method; Accelerator Setup; Distributed Simulation and Training — published; Circuit Compilation and Interoperability; Noise and Open-System Simulation; Quantum Error Correction Experiments; Cloud and Quantum Hardware Execution; QPU Digital Twins — published; all listed advanced topics are now available
-7. Reproducibility and Benchmarks; Development and Contribution Guide; Documentation Guide — published
+## Recommended Reading Order
+
+1. [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility), then [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start).
+2. [Core Concepts](https://github.com/flagos-ai/FlagQuantum/wiki/Core-Concepts), then [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions).
+3. [Building and Simulating Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Building-and-Simulating-Circuits), [Training Parameterized Circuits](https://github.com/flagos-ai/FlagQuantum/wiki/Training-Parameterized-Circuits), and [Hybrid Classical-Quantum Models](https://github.com/flagos-ai/FlagQuantum/wiki/Hybrid-Classical-Quantum-Models).
+4. Select an [execution guide](#execution) and [advanced topic](#advanced-topics) for your workload; check their requirements and limits first.
+5. Use [Troubleshooting and FAQ](https://github.com/flagos-ai/FlagQuantum/wiki/Troubleshooting-and-FAQ) when blocked, and [Reproducibility and Benchmarks](https://github.com/flagos-ai/FlagQuantum/wiki/Reproducibility-and-Benchmarks) before reporting results.
+6. Read [Development and Contribution Guide](https://github.com/flagos-ai/FlagQuantum/wiki/Development-and-Contribution-Guide) and [Documentation Guide](https://github.com/flagos-ai/FlagQuantum/wiki/Documentation-Guide) before contributing code or documentation.
 
 ## Page Template
 

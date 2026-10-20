@@ -7,9 +7,9 @@
 
 - [Installation and Compatibility](https://github.com/flagos-ai/FlagQuantum/wiki/Installation-and-Compatibility)
 - [Quick Start](https://github.com/flagos-ai/FlagQuantum/wiki/Quick-Start)
-- [Install and Run](https://github.com/flagos-ai/FlagQuantum#install-and-train-your-first-quantum-model)
+- [Install and Run](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/README.md#install-and-train-your-first-quantum-model)
 - [Qubit Ordering and Result Conventions](https://github.com/flagos-ai/FlagQuantum/wiki/Qubit-Ordering-and-Result-Conventions)
-- [Runnable Examples](https://github.com/flagos-ai/FlagQuantum/tree/main/examples)
+- [Runnable Examples](https://github.com/flagos-ai/FlagQuantum/tree/v0.3.1/examples)
 
 ### Documentation Topics
 
@@ -31,7 +31,7 @@
 - [Advanced Topics](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#advanced-topics)
 - [Support and Contribution](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory#support-and-contribution)
 
-Published guides appear above. The [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) lists published guides and current repository resources.
+All 19 guides are linked in the navigation sections. The [Wiki Directory](https://github.com/flagos-ai/FlagQuantum/wiki/Wiki-Directory) lists published guides and current repository resources.
 
 ### Help
 
@@ -41,6 +41,8 @@ Published guides appear above. The [Wiki Directory](https://github.com/flagos-ai
 - [Documentation Guide](https://github.com/flagos-ai/FlagQuantum/wiki/Documentation-Guide)
 
 ### Project Resources
+
+Documentation, capability, and contribution links in this section follow current `main`; the guides above target 0.3.1.
 
 - [Documentation](https://github.com/flagos-ai/FlagQuantum/tree/main/docs)
 - [Capability Catalog](https://github.com/flagos-ai/FlagQuantum/blob/main/docs/generated/CAPABILITIES.md)

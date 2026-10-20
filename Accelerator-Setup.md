@@ -374,7 +374,7 @@ Record Python, FlagQuantum and PyTorch versions, vendor build labels, driver/SDK
 - [Installation and Compatibility](Installation-and-Compatibility): complete package-platform requirements.
 - [Choosing a Simulation Method](Choosing-a-Simulation-Method): representation choice and resource limits.
 - [Training Parameterized Circuits](Training-Parameterized-Circuits) and [Hybrid Classical-Quantum Models](Hybrid-Classical-Quantum-Models): longer training workflows.
-- [Wiki Directory](Wiki-Directory): available and planned guides.
+- [Wiki Directory](Wiki-Directory): published guides.
 - [Release README](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/README.md), [package requirements](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/pyproject.toml), [accelerator runtime reference](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/reference/ACCELERATOR_PLATFORM_RUNTIME.md), and [capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/generated/CAPABILITIES.md).
 - [Release device resolver](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/backend_registry.py), [platform registry](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/compute/registry.py), and [FlagOS adapter](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/compute/flagos.py).
 - [Official PyTorch installation selector](https://pytorch.org/get-started/locally/) and [version-specific commands](https://pytorch.org/get-started/previous-versions/).

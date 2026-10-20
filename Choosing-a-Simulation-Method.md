@@ -272,5 +272,5 @@ The [0.3.1 capability catalog](https://github.com/flagos-ai/FlagQuantum/blob/v0.
 - [Training Parameterized Circuits](Training-Parameterized-Circuits): objectives and optimizer updates.
 - [Hybrid Classical-Quantum Models](Hybrid-Classical-Quantum-Models): differentiable classical-quantum composition.
 - [Qubit Ordering and Result Conventions](Qubit-Ordering-and-Result-Conventions): probability-vector ordering and marginal selections.
-- [Wiki Directory](Wiki-Directory): available and planned guides.
+- [Wiki Directory](Wiki-Directory): published guides.
 - [Release MPS entry points](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/simulation/mps/entrypoints.py), [MPS state](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/simulation/mps/state.py), [tensor-network entry points](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/simulation/tensor_network/entrypoints.py), and [execution options](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/flagquantum/runtime/options.py).

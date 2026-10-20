@@ -316,6 +316,25 @@ Use this in a source PR, a Wiki review note, or a documentation issue. It record
 
 Before publishing, confirm that placeholders are filled, each claimed executable example is complete, validation labels match the evidence, version-sensitive claims have sources, navigation points to real pages, and no generated/API contract changes were smuggled into a prose edit. A formatting check alone cannot establish technical correctness.
 
+## Wiki Audit: October 20, 2026
+
+This review covered **21 Wiki pages plus `_Sidebar.md`**: Home, Wiki Directory, and 19 guides. The audited source baseline is FlagQuantum **0.3.1**, commit `5714b569cfc94e212b6d175eb7c87e1f36d8cf9d`.
+
+| Check | Result and scope |
+| --- | --- |
+| Links and navigation | All 22 Markdown files were scanned outside fenced examples. Wiki page targets, heading anchors, and pinned source paths resolved; every guide was linked from Home, Wiki Directory, and the sidebar. Remaining external/development link destinations returned HTTP 200 during the check; redirects were inspected where applicable. |
+| Markdown and syntax | Code fences were balanced. All **67 Python blocks** compiled, and **96 Bash blocks** passed `bash -n` without executing their installation, publishing, or account-dependent commands. Three PowerShell blocks were reviewed but were not run on Windows. |
+| Local examples | **61 Python blocks** executed successfully: 58 ordinary local script/module/helper blocks, one regression test through pytest, and two examples launched with two local CPU/Gloo processes. Shared helper files were saved under the documented names before dependent scripts ran. |
+| Output comparison | Deterministic outputs matched the displayed results. Expected differences were limited to runtime versions, interpreter paths, and benchmark timings/stability measurements. Random counts and statistical results remain environment-dependent as described in their guides. |
+| Account-dependent examples | Three complete cloud/hardware scripts passed syntax and `--help` checks. Three continuation/context snippets passed syntax checks only. No live provider authentication, calibration download, remote job, or QPU submission was performed in this audit. |
+| Version labels | All 19 guides explicitly target 0.3.1. Quick Start's technical follow-up links were pinned to the same release; Home and Wiki Directory now state the shared version baseline and distinguish current-development resources. |
+
+The execution environment was **Python 3.12.14, PyTorch 2.13.0, NumPy 2.5.4, Qiskit 2.5.0, Stim 1.16.0, macOS ARM64**, using local CPU execution. The regression test used the source-development environment with pytest 9.1.1 and the repository's marker configuration. Earlier page records mentioning PyTorch 2.14.1 are preserved; this audit adds evidence for the 2.13.0 environment rather than overwriting historical measurements.
+
+Corrections removed stale references to planned guides, replaced the completed writing plan with a reading path, clarified release versus `main` links, and added this scoped verification record. No numerical example required a logic change. Installation commands, wheel downloads/installations on other platforms, CUDA/FlagOS hardware execution, multi-host scaling, provider SDK submission, and the complete source CI/pre-push gate were not re-executed. The shallow-clone provenance limitation documented above remains unresolved by this Wiki audit; it must not be described as a passing generated-document check.
+
+Link reachability and successful small examples do not establish every support or performance claim. Re-run affected checks when code, dependencies, provider contracts, or page URLs change.
+
 ## Sources and Related Guides
 
 - [Repository documentation index — v0.3.1](https://github.com/flagos-ai/FlagQuantum/blob/v0.3.1/docs/README.md)
